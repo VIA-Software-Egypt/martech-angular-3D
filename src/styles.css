@@ -189,13 +189,30 @@ h1 em, h2 em { color: var(--gold); font-style: normal; }
 }
 .hero-layout {
   grid-template-columns: minmax(0, .96fr) minmax(0, 1.2fr);
-  column-gap: clamp(26px, 4vw, 56px);
+  grid-template-rows: 1fr auto auto auto 1fr;
+  grid-template-areas: '. art' 'copy art' 'description art' 'actions art' '. art';
+  gap: 13px clamp(26px, 4vw, 56px);
   min-height: min(calc(100svh - var(--header)), 770px);
   padding-block: clamp(30px, 4.1vw, 60px);
 }
+.hero-stage, .hero-details { display: contents; }
 .hero-copy, .engineering-copy { grid-area: copy; align-self: end; }
 .hero-actions, .engineering-actions { grid-area: actions; align-self: start; }
 .hero-art, .engineering-art { grid-area: art; }
+.hero-description { grid-area: description; margin-top: 0; }
+.hero-services {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 10px;
+  color: var(--cream);
+  font-size: .9375rem;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  text-decoration-color: var(--gold);
+}
+.hero-services:hover { color: var(--gold); }
 .engineering-art, .scene-art { position: relative; width: 100%; aspect-ratio: 1080 / 710; }
 .engineering-art img, .scene-art img {
   position: absolute;
@@ -478,15 +495,65 @@ h1 em, h2 em { color: var(--gold); font-style: normal; }
   .hero-layout {
     max-width: 36rem;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'copy' 'art' 'actions';
-    gap: clamp(18px, 5vw, 30px);
+    grid-template-rows: auto auto;
+    grid-template-areas: 'stage' 'details';
+    align-content: start;
+    gap: clamp(16px, 4vw, 24px);
     min-height: min(calc(100svh - var(--header)), 49rem);
-    padding-block: clamp(29px, 6vw, 48px);
+    padding-block: 13px 28px;
   }
-  .hero-copy, .hero-actions { align-self: auto; }
+  .hero-stage {
+    display: block;
+    grid-area: stage;
+    position: relative;
+    isolation: isolate;
+    margin-inline: -8px;
+    padding: clamp(18px, 5.2vw, 32px) clamp(13px, 3.8vw, 24px);
+    background: radial-gradient(ellipse at 36% 74%, #243e5e, #11263d 47%, transparent 80%);
+  }
+  .hero-stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, #d3bb9518 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(#d3bb9518 1px, transparent 1px) 0 0 / 28px 28px;
+    mask-image: radial-gradient(ellipse at 43% 70%, #000, transparent 72%);
+    pointer-events: none;
+  }
+  .hero-stage::after {
+    content: '';
+    position: absolute;
+    inset: 9px;
+    background:
+      linear-gradient(var(--gold), var(--gold)) right top / 25px 1px,
+      linear-gradient(var(--gold), var(--gold)) right top / 1px 18px,
+      linear-gradient(var(--gold), var(--gold)) left bottom / 25px 1px,
+      linear-gradient(var(--gold), var(--gold)) left bottom / 1px 18px;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+  .hero-art {
+    margin-top: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .hero-details {
+    display: block;
+    grid-area: details;
+  }
+  .hero-details .hero-description { margin: 0; }
+  .hero-actions {
+    display: grid;
+    gap: 4px;
+    justify-items: center;
+    margin-top: 15px;
+  }
   .hero h1 { font-size: clamp(2.25rem, 11.6vw, 4.55rem); }
-  .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-actions .button { width: 100%; padding-inline: 8px; }
+  .hero-actions .button { width: 100%; }
 }
 @media (max-width: 700px) {
   :root { --header: 62px; --space: 51px; --radius: 14px; }
@@ -504,7 +571,6 @@ h1 em, h2 em { color: var(--gold); font-style: normal; }
   .engineering::before { mask-image: radial-gradient(ellipse at 50% 53%, #000, transparent 73%); }
   h2 { font-size: clamp(1.94rem, 7.1vw, 2.85rem); }
   .lede { margin-top: 10px; }
-  .hero-copy .lede { max-width: 27rem; }
   .tour-frame { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px; }
   .tour-frame::before { background: radial-gradient(ellipse at 50% 28%, #516172b5, transparent 63%); }
   .scene-art { margin-bottom: -9px; }
