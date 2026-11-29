@@ -1,12 +1,14 @@
 import { DOCUMENT } from '@angular/common';
 import {
   afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, ElementRef,
-  computed, inject, signal, viewChild,
+  computed, effect, inject, signal, viewChild,
 } from '@angular/core';
 import {
   AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, Validators,
 } from '@angular/forms';
-import { navigation, processSteps, projectStages, projectTypes, questions, scenes } from './site-content';
+import {
+  navigation, processSteps, projectStages, projectTypes, questions, scenes, solutions, technology,
+} from './site-content';
 import { SiteIcon } from './site-icon';
 
 function phoneValidator(control: AbstractControl<string>) {
@@ -31,25 +33,25 @@ export class App {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   private readonly formBuilder = inject(NonNullableFormBuilder);
-  private readonly hero = viewChild.required<ElementRef<HTMLElement>>('hero');
-  private readonly tour = viewChild.required<ElementRef<HTMLElement>>('tour');
-  private readonly engineering = viewChild.required<ElementRef<HTMLElement>>('engineering');
-  private readonly pageProgress = viewChild.required<ElementRef<HTMLElement>>('pageProgress');
   private readonly menuDialog = viewChild.required<ElementRef<HTMLDialogElement>>('menuDialog');
   private readonly consultation = viewChild.required<ElementRef<HTMLElement>>('consultation');
-  private win: Window | null = null;
-  private reducedMotion?: MediaQueryList;
+  private readonly pageHidden = signal(false);
+  private readonly tourAuto = signal(true);
 
   readonly navigation = navigation;
   readonly scenes = scenes;
+  readonly solutions = solutions;
+  readonly technology = technology;
   readonly processSteps = processSteps;
   readonly questions = questions;
   readonly projectTypes = projectTypes;
   readonly projectStages = projectStages;
   readonly menuOpen = signal(false);
+  readonly motionEnabled = signal(false);
+  readonly tourPlaying = computed(() => this.motionEnabled() && this.tourAuto());
   readonly sceneIndex = signal(0);
   readonly scene = computed(() => scenes[this.sceneIndex()]);
-  readonly expandedQuestion = signal<number | null>(null);
+  readonly expandedQuestion = signal<number | null>(0);
   readonly submitted = signal(false);
   readonly sending = signal(false);
   readonly sent = signal(false);
@@ -64,67 +66,49 @@ export class App {
   });
 
   constructor() {
-    afterNextRender(() => this.watchScroll());
-  }
-
-  private watchScroll(): void {
-    const win = this.document.defaultView;
-    if (!win) return;
-    this.win = win;
-    const media = win.matchMedia('(prefers-reduced-motion: reduce)');
-    this.reducedMotion = media;
-    let frame = 0;
-
-    const progress = (section: HTMLElement, pin: number): number => {
-      const rect = section.getBoundingClientRect();
-      const stage = section.firstElementChild?.getBoundingClientRect().height ?? win.innerHeight;
-      return Math.max(0, Math.min(1, (pin - rect.top) / Math.max(1, rect.height - stage)));
-    };
-
-    const update = () => {
-      frame = 0;
-      const headerHeight = this.document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0;
-      const pageMax = this.document.documentElement.scrollHeight - win.innerHeight;
-      this.pageProgress().nativeElement.style.setProperty('--page-progress', String(pageMax > 0 ? win.scrollY / pageMax : 0));
-      const opening = this.hero().nativeElement;
-      const tour = this.tour().nativeElement;
-      const engineering = this.engineering().nativeElement;
-      const heroProgress = media.matches ? 1 : progress(opening, headerHeight);
-      const cutawayProgress = media.matches ? 1 : progress(engineering, headerHeight);
-      opening.style.setProperty('--motion', heroProgress.toFixed(3));
-      engineering.style.setProperty('--motion', cutawayProgress.toFixed(3));
-      if (!media.matches) {
-        this.sceneIndex.set(Math.min(scenes.length - 1, Math.floor(progress(tour, headerHeight) * scenes.length)));
-      }
-    };
-
-    const queueUpdate = () => {
-      if (!frame) frame = win.requestAnimationFrame(update);
-    };
-    update();
-    win.addEventListener('scroll', queueUpdate, { passive: true });
-    win.addEventListener('resize', queueUpdate);
-    media.addEventListener('change', queueUpdate);
-    this.destroyRef.onDestroy(() => {
-      win.removeEventListener('scroll', queueUpdate);
-      win.removeEventListener('resize', queueUpdate);
-      media.removeEventListener('change', queueUpdate);
-      if (frame) win.cancelAnimationFrame(frame);
+    afterNextRender(() => this.watchMotionPreferences());
+    effect(onCleanup => {
+      if (!this.tourPlaying() || this.pageHidden()) return;
+      const win = this.document.defaultView;
+      if (!win) return;
+      const timer = win.setInterval(() => {
+        this.sceneIndex.update(index => (index + 1) % scenes.length);
+      }, 6500);
+      onCleanup(() => win.clearInterval(timer));
     });
   }
 
+  private watchMotionPreferences(): void {
+    const win = this.document.defaultView;
+    if (!win) return;
+    const preference = win.matchMedia('(prefers-reduced-motion: reduce)');
+    const applyPreference = () => this.motionEnabled.set(!preference.matches);
+    const updateVisibility = () => this.pageHidden.set(this.document.hidden);
+    applyPreference();
+    updateVisibility();
+    preference.addEventListener('change', applyPreference);
+    this.document.addEventListener('visibilitychange', updateVisibility);
+    this.destroyRef.onDestroy(() => {
+      preference.removeEventListener('change', applyPreference);
+      this.document.removeEventListener('visibilitychange', updateVisibility);
+    });
+  }
+
+  toggleMotion(): void {
+    this.motionEnabled.update(enabled => !enabled);
+  }
+
+  toggleTour(): void {
+    this.tourAuto.update(playing => !playing);
+  }
+
+  pauseTour(): void {
+    this.tourAuto.set(false);
+  }
+
   chooseScene(index: number): void {
-    if (!this.win || this.reducedMotion?.matches) {
-      this.sceneIndex.set(index);
-      return;
-    }
-    const tour = this.tour().nativeElement;
-    const pin = this.document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0;
-    const start = this.win.scrollY + tour.getBoundingClientRect().top - pin;
-    const stageHeight = tour.firstElementChild?.getBoundingClientRect().height ?? this.win.innerHeight;
-    const travel = tour.getBoundingClientRect().height - stageHeight;
+    this.pauseTour();
     this.sceneIndex.set(index);
-    this.win.scrollTo({ top: start + travel * ((index + 0.5) / scenes.length), behavior: 'instant' });
   }
 
   onSceneKey(event: KeyboardEvent, index: number): void {
@@ -200,7 +184,9 @@ export class App {
       } else if (response.ok && result.ok === true) {
         this.sent.set(true);
         this.form.reset();
-        this.win?.requestAnimationFrame(() => this.consultation().nativeElement.focus({ preventScroll: true }));
+        this.document.defaultView?.requestAnimationFrame(() => {
+          this.consultation().nativeElement.focus({ preventScroll: true });
+        });
       } else {
         this.requestError.set('تعذّر إرسال الطلب. جرّب مرة تانية.');
       }
