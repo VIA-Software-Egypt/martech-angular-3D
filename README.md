@@ -1,6 +1,6 @@
 # MAR.tech Angular
 
-The project was generated with Angular CLI. It serves an Arabic, mobile-first site with time-based animations for the pavilion, house tour, and engineering layers. Visitors can pause the motion or select scenes manually.
+The project was generated with Angular CLI. It serves an Arabic, mobile-first site with time-based animations for the pavilion, house tour, and engineering layers. It respects the system's reduced-motion preference, and selecting a scene keeps the tour on that scene.
 
 ## Build and run
 

@@ -7,10 +7,8 @@ import { Component, input } from '@angular/core';
       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       @switch (name()) {
         @case ('orbit') { <path d="m5 14 7-7 7 7v5H5z"/><ellipse cx="12" cy="14" rx="11" ry="3.5" transform="rotate(-22 12 14)"/> }
-        @case ('menu') { <path d="M4 8h16M8 16h12"/> }
+        @case ('menu') { <path d="M4 6h16M8 12h12m-8 6h8" stroke-width="1.85"/> }
         @case ('close') { <path d="m6 6 12 12M18 6 6 18"/> }
-        @case ('play') { <path d="M9 5.5 19 12 9 18.5z"/> }
-        @case ('pause') { <path d="M9 5v14m6-14v14"/> }
         @case ('chevron') { <path d="m7 10 5 5 5-5"/> }
         @case ('light') { <path d="M8 18h8M9 21h6M8 15c0-2.5-2-2.6-2-6a6 6 0 1 1 12 0c0 3.4-2 3.5-2 6Z"/><circle cx="12" cy="9" r="1.2"/> }
         @case ('curtain') { <path d="M3 4h18M4 4v15h16V4M4 15c4-2 6-6 6-11m10 11c-4-2-6-6-6-11"/><circle cx="4" cy="15" r="1.25"/><circle cx="20" cy="15" r="1.25"/> }

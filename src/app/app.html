@@ -44,15 +44,9 @@
         <img class="hero-house" src="media/hero.webp" width="1080" height="710" fetchpriority="high"
           alt="مجسّم لبيت ذكي تحيط به حلقة ذهبية">
       </div>
-      <div class="hero-actions">
-        <div class="button-row">
-          <a class="button button-gold" href="#consultation">اطلب استشارة</a>
-          <a class="button button-outline" href="#scenes">استكشف البيت</a>
-        </div>
-        <button class="motion-control" type="button" (click)="toggleMotion()">
-          <mt-icon [name]="motionEnabled() ? 'pause' : 'play'"/>
-          {{ motionEnabled() ? 'إيقاف الحركة التلقائية' : 'تشغيل الحركة التلقائية' }}
-        </button>
+      <div class="hero-actions button-row">
+        <a class="button button-gold" href="#consultation">اطلب استشارة</a>
+        <a class="button button-outline" href="#scenes">استكشف البيت</a>
       </div>
     </div>
   </section>
@@ -70,20 +64,13 @@
               [class.current]="i === sceneIndex()" alt="" decoding="async">
           }
         </div>
-        <div class="scene-control">
-          <div class="scene-selector">
-            <div class="scene-tabs" role="tablist" aria-label="مشاهد البيت" (focusin)="pauseTour()">
-              @for (item of scenes; track item.key; let i = $index) {
-                <button [id]="'tab-' + item.key" role="tab" type="button" aria-controls="scene-panel"
-                  [attr.aria-selected]="sceneIndex() === i" [tabIndex]="sceneIndex() === i ? 0 : -1"
-                  (click)="chooseScene(i)" (keydown)="onSceneKey($event, i)">{{ item.label }}</button>
-              }
-            </div>
-            <button class="tour-toggle" type="button" (click)="toggleTour()" [disabled]="!motionEnabled()"
-              [attr.aria-label]="tourPlaying() ? 'أوقف تبديل المشاهد' : 'شغّل تبديل المشاهد'"
-              [title]="tourPlaying() ? 'أوقف تبديل المشاهد' : 'شغّل تبديل المشاهد'">
-              <mt-icon [name]="tourPlaying() ? 'pause' : 'play'"/>
-            </button>
+        <div class="scene-control" (focusin)="tourFocused.set(true)" (focusout)="leaveTour($event)">
+          <div class="scene-tabs" role="tablist" aria-label="مشاهد البيت">
+            @for (item of scenes; track item.key; let i = $index) {
+              <button [id]="'tab-' + item.key" role="tab" type="button" aria-controls="scene-panel"
+                [attr.aria-selected]="sceneIndex() === i" [tabIndex]="sceneIndex() === i ? 0 : -1"
+                (click)="chooseScene(i)" (keydown)="onSceneKey($event, i)">{{ item.label }}</button>
+            }
           </div>
           <div id="scene-panel" class="scene-panel" role="tabpanel" tabindex="0"
             [attr.aria-labelledby]="'tab-' + scene().key" [attr.aria-live]="tourPlaying() ? 'off' : 'polite'">
@@ -128,11 +115,11 @@
     </div>
   </section>
 
-  <section class="paper solutions section" id="solutions" aria-labelledby="solutions-title">
+  <section class="content-section solutions section" id="solutions" aria-labelledby="solutions-title">
     <div class="container">
       <header class="section-heading">
         <p class="eyebrow">الحلول والخدمات</p>
-        <h2 id="solutions-title">تحكّم أذكى في كل مساحة</h2>
+        <h2 id="solutions-title">تحكّم أذكى <em>في كل مساحة</em></h2>
         <p class="lede">اختر الأنظمة اللي تحتاجها، واربطها في تجربة واحدة تناسب روتينك.</p>
       </header>
       <div class="solutions-grid">
@@ -147,7 +134,7 @@
     </div>
   </section>
 
-  <section class="paper technology section" id="technology" aria-labelledby="technology-title">
+  <section class="content-section technology section" id="technology" aria-labelledby="technology-title">
     <div class="container split">
       <header class="section-heading">
         <p class="eyebrow">التقنيات والعلامات التجارية</p>
@@ -166,7 +153,7 @@
     </div>
   </section>
 
-  <section class="paper process section" id="process" aria-labelledby="process-title">
+  <section class="content-section process section" id="process" aria-labelledby="process-title">
     <div class="container">
       <header class="section-heading">
         <p class="eyebrow">مراحل تنفيذ المشروع</p>
@@ -184,7 +171,7 @@
     </div>
   </section>
 
-  <section class="paper support" id="support" aria-label="الدعم والتعاون">
+  <section class="content-section support" id="support" aria-label="الدعم والتعاون">
     <div class="container support-grid">
       <article class="support-card">
         <span class="icon-tile"><mt-icon name="shield"/></span>
@@ -200,7 +187,7 @@
     </div>
   </section>
 
-  <section class="paper faq section" id="faq" aria-labelledby="faq-title">
+  <section class="content-section faq section" id="faq" aria-labelledby="faq-title">
     <div class="container split">
       <header class="section-heading">
         <p class="eyebrow">الأسئلة الشائعة</p>

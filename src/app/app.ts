@@ -48,7 +48,8 @@ export class App {
   readonly projectStages = projectStages;
   readonly menuOpen = signal(false);
   readonly motionEnabled = signal(false);
-  readonly tourPlaying = computed(() => this.motionEnabled() && this.tourAuto());
+  readonly tourFocused = signal(false);
+  readonly tourPlaying = computed(() => this.motionEnabled() && this.tourAuto() && !this.tourFocused());
   readonly sceneIndex = signal(0);
   readonly scene = computed(() => scenes[this.sceneIndex()]);
   readonly expandedQuestion = signal<number | null>(0);
@@ -94,20 +95,13 @@ export class App {
     });
   }
 
-  toggleMotion(): void {
-    this.motionEnabled.update(enabled => !enabled);
-  }
-
-  toggleTour(): void {
-    this.tourAuto.update(playing => !playing);
-  }
-
-  pauseTour(): void {
-    this.tourAuto.set(false);
+  leaveTour(event: FocusEvent): void {
+    const control = event.currentTarget as HTMLElement;
+    if (!control.contains(event.relatedTarget as Node | null)) this.tourFocused.set(false);
   }
 
   chooseScene(index: number): void {
-    this.pauseTour();
+    this.tourAuto.set(false);
     this.sceneIndex.set(index);
   }
 
