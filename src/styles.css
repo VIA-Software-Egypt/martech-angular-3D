@@ -135,7 +135,7 @@ section[id], main[id] { scroll-margin-top: var(--header); }
 }
 .eyebrow::before { content: ''; width: 24px; height: 1px; flex: none; background: currentColor; }
 h1, h2 { font-weight: 800; line-height: 1.26; }
-h1 { font-size: clamp(3.3rem, 6.2vw, 6.125rem); }
+h1 { font-size: clamp(2.65rem, 4.65vw, 4.85rem); }
 h2 { font-size: clamp(2rem, 4vw, 3.75rem); }
 h3 { line-height: 1.45; }
 h1 em, h2 em { color: var(--gold); font-style: normal; }
@@ -161,12 +161,13 @@ h1 em, h2 em { color: var(--gold); font-style: normal; }
 .button-outline:hover { background: #22354d; border-color: var(--gold); }
 .button:disabled { opacity: .65; cursor: wait; }
 
-.hero, .engineering, .solutions {
+.hero { background: radial-gradient(ellipse at 17% 68%, #182b42, var(--night) 74%); }
+.engineering, .solutions {
   position: relative;
   isolation: isolate;
   background: radial-gradient(ellipse at 27% 49%, #2b415a 0%, #16253a 43%, var(--night) 76%);
 }
-.hero::before, .engineering::before, .solutions::before {
+.engineering::before, .solutions::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -186,29 +187,41 @@ h1 em, h2 em { color: var(--gold); font-style: normal; }
   gap: 22px 26px;
   padding-block: clamp(50px, 7.2vw, 95px);
 }
-.hero-layout { min-height: min(calc(100svh - var(--header)), 720px); }
+.hero-layout {
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.2fr);
+  column-gap: clamp(26px, 4vw, 56px);
+  min-height: min(calc(100svh - var(--header)), 770px);
+  padding-block: clamp(30px, 4.1vw, 60px);
+}
 .hero-copy, .engineering-copy { grid-area: copy; align-self: end; }
 .hero-actions, .engineering-actions { grid-area: actions; align-self: start; }
 .hero-art, .engineering-art { grid-area: art; }
-.hero-art, .engineering-art, .scene-art { position: relative; width: 100%; aspect-ratio: 1080 / 710; }
-.hero-art img, .engineering-art img, .scene-art img {
+.engineering-art, .scene-art { position: relative; width: 100%; aspect-ratio: 1080 / 710; }
+.engineering-art img, .scene-art img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
-.hero-art::before {
-  content: '';
-  position: absolute;
-  inset: 16% 2% 0;
-  background: radial-gradient(ellipse at 50% 50%, #bd9c6657, transparent 66%);
-  opacity: .52;
+.hero-art {
+  width: 100%;
+  padding: clamp(9px, 1.45vw, 21px);
+  border: 1px solid #ecc69080;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(ellipse at 32% 88%, #61492d42, transparent 58%),
+    linear-gradient(145deg, #1c3048, #0d1a2b 73%);
+  box-shadow: inset 0 1px 0 #fff3d51a, 0 16px 45px #060c1659;
 }
-.hero-house { animation: house-drift 9s ease-in-out infinite paused; }
-@keyframes house-drift {
-  0%, 100% { transform: perspective(1200px) translate3d(0, 0, 0) rotateY(-2deg); }
-  50% { transform: perspective(1200px) translate3d(0, -14px, 0) rotateY(4deg); }
+.hero-model {
+  width: 100%;
+  height: auto;
+  animation: hero-model-float 8s ease-in-out infinite paused;
+}
+@keyframes hero-model-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
 }
 
 .tour {
@@ -289,7 +302,7 @@ h1 em, h2 em { color: var(--gold); font-style: normal; }
 .structure-walls { z-index: 2; }
 .structure-roof { z-index: 3; animation: roof-lift 8.8s ease-in-out infinite paused; }
 .structure-wiring { z-index: 1; animation: wiring-reveal 8.8s ease-in-out infinite paused; }
-[data-motion='on'] :is(.hero-house, .structure-roof, .structure-wiring) { animation-play-state: running; }
+[data-motion='on'] :is(.hero-model, .structure-roof, .structure-wiring) { animation-play-state: running; }
 @keyframes roof-lift {
   0%, 100% { transform: translate3d(0, 3%, 0); }
   43%, 61% { transform: translate3d(0, -5%, 0); }
@@ -461,25 +474,34 @@ h1 em, h2 em { color: var(--gold); font-style: normal; }
   .container { width: calc(100% - 3.5rem); }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 820px) {
+  .hero-layout {
+    max-width: 36rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'copy' 'art' 'actions';
+    gap: clamp(18px, 5vw, 30px);
+    min-height: min(calc(100svh - var(--header)), 49rem);
+    padding-block: clamp(29px, 6vw, 48px);
+  }
+  .hero-copy, .hero-actions { align-self: auto; }
+  .hero h1 { font-size: clamp(2.25rem, 11.6vw, 4.55rem); }
+  .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-actions .button { width: 100%; padding-inline: 8px; }
+}
 @media (max-width: 700px) {
   :root { --header: 62px; --space: 51px; --radius: 14px; }
   .container { width: calc(100% - 2.5rem); }
   .header-inner { gap: 8px; }
-  .header-cta { padding-inline: 9px; font-size: .8125rem; }
-  .hero-layout, .engineering-layout {
-    min-height: 0;
+  .site-header .header-cta { display: none; }
+  .engineering-layout {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 'copy' 'art' 'actions';
     gap: 9px;
-    padding-block: 29px 26px;
+    padding-block: var(--space);
   }
-  .engineering-layout { padding-block: var(--space); }
-  .hero-copy, .hero-actions, .engineering-copy, .engineering-actions { align-self: auto; }
-  .hero, .engineering { background: radial-gradient(ellipse at 48% 49%, #283d57, var(--night) 77%); }
-  .hero::before, .engineering::before { mask-image: radial-gradient(ellipse at 50% 53%, #000, transparent 73%); }
-  .hero-art { margin-block: -2px -12px; }
-  .hero-actions .button { flex: 1; padding-inline: 10px; }
-  h1 { font-size: clamp(2.65rem, 10.7vw, 4.2rem); }
+  .engineering-copy, .engineering-actions { align-self: auto; }
+  .engineering { background: radial-gradient(ellipse at 48% 49%, #283d57, var(--night) 77%); }
+  .engineering::before { mask-image: radial-gradient(ellipse at 50% 53%, #000, transparent 73%); }
   h2 { font-size: clamp(1.94rem, 7.1vw, 2.85rem); }
   .lede { margin-top: 10px; }
   .hero-copy .lede { max-width: 27rem; }
@@ -507,4 +529,5 @@ h1 em, h2 em { color: var(--gold); font-style: normal; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .button { transition: none; }
+  .hero-model { animation: none; }
 }
