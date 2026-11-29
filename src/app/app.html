@@ -1,0 +1,273 @@
+<a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#intro" aria-label="MAR.tech، بداية الصفحة">
+      <img src="media/brand-light.png" width="169" height="37" alt="MAR.tech">
+    </a>
+    <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+      <a href="#scenes">مشاهد البيت</a>
+      <a href="#engineering">التصميم الهندسي</a>
+      <a href="#about">عن الشركة</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-cta" href="#consultation">اطلب استشارة <mt-icon name="arrow"/></a>
+      <button class="menu-button" type="button" aria-label="افتح القائمة" aria-controls="site-menu"
+        [attr.aria-expanded]="menuOpen()" (click)="openMenu()"><mt-icon name="menu"/></button>
+    </div>
+  </div>
+  <div class="scroll-progress" #pageProgress aria-hidden="true"></div>
+</header>
+<dialog id="site-menu" class="site-menu" #menuDialog (close)="menuOpen.set(false)"
+  (click)="$event.target === menuDialog && closeMenu()" aria-label="القائمة الرئيسية">
+  <div class="menu-content">
+    <div class="menu-heading">
+      <a class="logo" href="#intro" (click)="closeMenu()"><img src="media/brand-light.png" width="169" height="37" alt="MAR.tech"></a>
+      <button class="menu-button" type="button" aria-label="اقفل القائمة" (click)="closeMenu()"><mt-icon name="close"/></button>
+    </div>
+    <nav aria-label="أقسام الموقع">
+      @for (link of navigation; track link.id) {
+        <a [href]="'#' + link.id" (click)="closeMenu()">{{link.label}} <mt-icon name="arrow"/></a>
+      }
+    </nav>
+    <a class="button button-gold" href="#consultation" (click)="closeMenu()">اطلب استشارة <mt-icon name="arrow"/></a>
+  </div>
+</dialog>
+
+<main id="main">
+  <section class="motion-track hero" id="intro" #hero aria-labelledby="hero-title">
+    <div class="pinned hero-stage">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><mt-icon name="orbit"/> حلول المنازل الذكية</p>
+          <h1 id="hero-title">بيت يتحرّك<br><em>على إيقاعك.</em></h1>
+          <p class="lede">نصمّم أنظمة ذكية للإضاءة والستائر والتكييف والأمان، على مقاس مشروعك.</p>
+        </div>
+        <div class="hero-art">
+          <img class="hero-outline" src="media/outline.webp" width="1080" height="710" fetchpriority="high" alt="">
+          <img class="hero-house" src="media/hero.webp" width="1080" height="710" alt="مجسّم ثلاثي الأبعاد لبيت ذكي يلفّه مدار ذهبي">
+        </div>
+        <div class="hero-actions">
+          <a class="button button-gold" href="#consultation">اطلب استشارة <mt-icon name="arrow"/></a>
+          <a class="scroll-link" href="#scenes">مرّر لاكتشاف البيت <mt-icon name="down"/></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="motion-track tour" id="scenes" #tour aria-labelledby="tour-title">
+    <div class="pinned tour-stage" [attr.data-scene]="scene().key">
+      <div class="container scene-layout">
+        <div class="scene-copy">
+          <p class="eyebrow" id="tour-title"><mt-icon name="orbit"/> جولة في البيت</p>
+          <h2>{{scene().title}}</h2>
+          <p class="lede">{{scene().description}}</p>
+        </div>
+        <div class="scene-art">
+          @for (item of scenes; track item.key; let i = $index) {
+            <img [src]="'media/' + item.key + '.webp'" width="1080" height="710" loading="lazy"
+              [class.current]="i === sceneIndex()" alt="" decoding="async">
+          }
+          @if (scene().time) {
+            <span class="time" dir="ltr" aria-hidden="true">{{scene().time}}</span>
+          }
+        </div>
+        <div id="scene-panel" class="scene-control" role="tabpanel"
+          [attr.aria-labelledby]="'tab-' + scene().key">
+          <ul class="scene-features" aria-label="التحكّم في المشهد">
+            @for (feature of scene().features; track feature.label) {
+              <li><mt-icon [name]="feature.icon"/> {{feature.label}}</li>
+            }
+          </ul>
+          <div class="scene-tabs" role="tablist" aria-label="مشاهد البيت">
+            @for (item of scenes; track item.key; let i = $index) {
+              <button [id]="'tab-' + item.key" role="tab" type="button" aria-controls="scene-panel"
+                [attr.aria-selected]="sceneIndex() === i" [tabIndex]="sceneIndex() === i ? 0 : -1"
+                (click)="chooseScene(i)" (keydown)="onSceneKey($event, i)">{{item.label}}</button>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="motion-track engineering" id="engineering" #engineering aria-labelledby="engineering-title">
+    <div class="pinned engineering-stage">
+      <div class="container engineering-layout">
+        <div class="engineering-copy">
+          <p class="eyebrow"><mt-icon name="knx"/> التصميم الهندسي</p>
+          <h2 id="engineering-title">من المخطط<br><em>إلى البيت.</em></h2>
+          <p class="lede">نراجع معك نقاط التحكّم ومسارات التوصيلات قبل التنفيذ.</p>
+        </div>
+        <figure class="engineering-art">
+          <img class="structure-walls" src="media/engineering-walls.webp" width="1080" height="710" loading="lazy" alt="">
+          <img class="structure-roof" src="media/engineering-roof.webp" width="1080" height="710" loading="lazy" alt="">
+          <img class="structure-wiring" src="media/engineering-wiring.webp" width="1080" height="710" loading="lazy" alt="">
+          <figcaption class="sr-only">السقف يرتفع فوق المجسّم، وتظهر شبكة الربط أسفل المبنى.</figcaption>
+        </figure>
+        <div class="engineering-actions">
+          <ol class="layer-list" aria-label="طبقات التصميم">
+            <li>المخطط المعماري</li><li>الأجهزة ونقاط التحكّم</li><li>شبكة الربط</li>
+          </ol>
+          <a class="button button-outline" href="#consultation">ناقش مخطط مشروعك <mt-icon name="arrow"/></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper about" id="about" aria-labelledby="about-title">
+    <div class="container split">
+      <div class="section-copy">
+        <p class="eyebrow">عن <bdi>MAR.tech</bdi></p>
+        <h2 id="about-title">نصمّم<br>وننفّذ.</h2>
+        <p class="lede">نصمّم أنظمة ذكية للمساحات السكنية والتجارية في مصر، بخبرة عملية في السوق الخليجي.</p>
+        <p class="ruled-note">من مراجعة المخطط لحد الاختبار والتسليم.</p>
+      </div>
+      <figure class="about-photo">
+        <img src="media/interior.webp" width="864" height="1296" loading="lazy" alt="تصوّر داخلي لمساحة معيشة بإضاءة غير مباشرة وستائر بطول النافذة">
+        <figcaption>تصوّر داخلي</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="paper systems" id="systems" aria-labelledby="systems-title">
+    <div class="container split">
+      <div class="section-copy">
+        <p class="eyebrow">الأنظمة والشركاء</p>
+        <h2 id="systems-title">النظام الأنسب<br>لمشروعك.</h2>
+        <p class="lede">نختار أسلوب الربط حسب طبيعة المكان وتجهيزاته واحتياجاتك.</p>
+      </div>
+      <div>
+        <div class="system-row"><mt-icon name="knx"/><div><h3 dir="ltr">KNX</h3><p>ربط سلكي نخطّط له مع مسارات التوصيلات ونقاط التحكّم.</p></div></div>
+        <div class="system-row"><mt-icon name="wireless"/><div><h3 dir="ltr">Zigbee</h3><p>ربط لاسلكي وفق احتياجات المساحة والأجهزة المختارة.</p></div></div>
+        <p class="partner-title">العلامات التجارية</p>
+        <div class="partner-grid" dir="ltr"><span>ORVIBO</span><span>Interra</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper process" id="process" aria-labelledby="process-title">
+    <div class="container split">
+      <div class="section-copy">
+        <p class="eyebrow">مراحل التنفيذ</p>
+        <h2 id="process-title">من أول رسم<br>لحد التسليم.</h2>
+      </div>
+      <div>
+        <ol class="steps">
+          @for (step of processSteps; track step.title) {
+            <li><div><h3>{{step.title}}</h3><p>{{step.detail}}</p></div></li>
+          }
+        </ol>
+        <div class="support"><h3>بعد التسليم</h3><p>دعم فني وصيانة. تفاصيل الضمان حسب عرض المشروع.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper faq" id="faq" aria-labelledby="faq-title">
+    <div class="container split">
+      <div class="section-copy">
+        <p class="eyebrow">الأسئلة الشائعة</p>
+        <h2 id="faq-title">أسئلة قبل<br>ما تبدأ.</h2>
+      </div>
+      <div class="question-list">
+        @for (item of questions; track item.question; let i = $index) {
+          <div class="question">
+            <h3><button type="button" [id]="'question-' + i" [attr.aria-expanded]="expandedQuestion() === i"
+              [attr.aria-controls]="'answer-' + i" (click)="toggleQuestion(i)">
+              <span>{{item.question}}</span><mt-icon [name]="expandedQuestion() === i ? 'minus' : 'plus'"/>
+            </button></h3>
+            <div class="answer" [id]="'answer-' + i" [hidden]="expandedQuestion() !== i">
+              <p>{{item.answer}}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="collaboration" id="collaboration" aria-labelledby="collaboration-title">
+    <div class="container split">
+      <div class="section-copy">
+        <p class="eyebrow"><mt-icon name="knx"/> للمهندسين ومصممي الديكور</p>
+        <h2 id="collaboration-title">نشتغل سوا<br><em>من أول مخطط.</em></h2>
+        <p class="lede">ننسّق نقاط التحكّم ومسارات الربط مع التصميم المعماري والتجهيزات المطلوبة.</p>
+        <p class="ruled-note">لو المخططات جاهزة، نبدأ بمراجعتها ونحدّد توزيع الأجهزة قبل التنفيذ.</p>
+        <a class="button button-gold" href="#consultation">ناقش مشروعك معنا <mt-icon name="arrow"/></a>
+      </div>
+      <img class="collaboration-art" src="media/wire.webp" width="1080" height="710" loading="lazy" alt="تصوّر طبقات التصميم الهندسي ونقاط التحكّم">
+    </div>
+  </section>
+
+  <section class="paper consultation" id="consultation" #consultation tabindex="-1" aria-labelledby="contact-title">
+    <div class="container split">
+      <div class="section-copy">
+        <p class="eyebrow">التواصل</p>
+        <h2 id="contact-title">اطلب استشارة<br>لمشروعك.</h2>
+        <p class="lede">شاركنا بيانات المشروع علشان نبدأ من المرحلة المناسبة.</p>
+      </div>
+      @if (sent()) {
+        <div class="contact-card confirmation" role="status">
+          <span class="confirmation-icon"><mt-icon name="check"/></span>
+          <h3>استلمنا طلبك.</h3>
+          <p>فريق <bdi>MAR.tech</bdi> هيتواصل معك على رقم الهاتف اللي سجلته.</p>
+          <a class="button button-gold" href="#intro" (click)="resetConsultation()">العودة لبداية الصفحة <mt-icon name="up"/></a>
+        </div>
+      } @else {
+        <form class="contact-card" [formGroup]="form" (ngSubmit)="sendConsultation()" novalidate>
+          <div class="field">
+            <label for="name">الاسم</label>
+            <input id="name" formControlName="name" autocomplete="name" maxlength="100" required
+              placeholder="الاسم بالكامل" [attr.aria-invalid]="!!fieldError('name')"
+              [attr.aria-describedby]="fieldError('name') ? 'name-error' : null" (input)="clearServerError('name')">
+            @if (fieldError('name'); as error) { <small id="name-error">{{error}}</small> }
+          </div>
+          <div class="field">
+            <label for="phone">رقم الهاتف</label>
+            <input id="phone" type="tel" formControlName="phone" autocomplete="tel" maxlength="28" required
+              inputmode="tel" placeholder="01X XXX XXXX" dir="ltr" [attr.aria-invalid]="!!fieldError('phone')"
+              [attr.aria-describedby]="fieldError('phone') ? 'phone-error' : null" (input)="clearServerError('phone')">
+            @if (fieldError('phone'); as error) { <small id="phone-error">{{error}}</small> }
+          </div>
+          <div class="field-pair">
+            <div class="field">
+              <label for="projectType">نوع المشروع</label>
+              <select id="projectType" formControlName="projectType" required [attr.aria-invalid]="!!fieldError('projectType')"
+                [attr.aria-describedby]="fieldError('projectType') ? 'type-error' : null" (change)="clearServerError('projectType')">
+                <option value="">اختر النوع</option>
+                @for (option of projectTypes; track option.value) { <option [value]="option.value">{{option.label}}</option> }
+              </select>
+              @if (fieldError('projectType'); as error) { <small id="type-error">{{error}}</small> }
+            </div>
+            <div class="field">
+              <label for="projectStage">مرحلة المشروع</label>
+              <select id="projectStage" formControlName="projectStage" required [attr.aria-invalid]="!!fieldError('projectStage')"
+                [attr.aria-describedby]="fieldError('projectStage') ? 'stage-error' : null" (change)="clearServerError('projectStage')">
+                <option value="">اختر المرحلة</option>
+                @for (option of projectStages; track option.value) { <option [value]="option.value">{{option.label}}</option> }
+              </select>
+              @if (fieldError('projectStage'); as error) { <small id="stage-error">{{error}}</small> }
+            </div>
+          </div>
+          <div class="field">
+            <label for="location">موقع المشروع</label>
+            <input id="location" formControlName="location" autocomplete="address-level2" maxlength="120" required
+              placeholder="المدينة أو المنطقة" [attr.aria-invalid]="!!fieldError('location')"
+              [attr.aria-describedby]="fieldError('location') ? 'location-error' : null" (input)="clearServerError('location')">
+            @if (fieldError('location'); as error) { <small id="location-error">{{error}}</small> }
+          </div>
+          @if (requestError()) { <p class="request-error" role="alert">{{requestError()}}</p> }
+          <button class="button button-gold" type="submit" [disabled]="sending()">
+            {{sending() ? 'جاري الإرسال…' : 'إرسال طلب الاستشارة'}} <mt-icon name="arrow"/>
+          </button>
+        </form>
+      }
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="logo" href="#intro" aria-label="MAR.tech، بداية الصفحة"><img src="media/brand-light.png" width="148" height="32" loading="lazy" alt="MAR.tech"></a>
+    <a class="scroll-link" href="#intro">العودة للأعلى <mt-icon name="up"/></a>
+  </div>
+</footer>
