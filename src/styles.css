@@ -566,6 +566,25 @@ h1 em, h2 em { color: var(--bronze); font-style: normal; }
   .solution-card .icon-tile { grid-row: span 2; }
   .solution-card h3 { margin-top: 0; }
 }
+@keyframes entry-reveal {
+  from { opacity: 0; transform: translateY(12px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy, .hero-art, .hero-description, .hero-actions,
+  .protocol-heading, .protocol-grid, .protocol-cta {
+    animation: entry-reveal .6s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .hero-art, .hero-description, .protocol-grid { animation-delay: .08s; }
+  .hero-actions, .protocol-cta { animation-delay: .15s; }
+
+  [data-scroll-reveal='pending']:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  [data-scroll-reveal='revealed'] {
+    transition: opacity .72s ease-out, transform .72s cubic-bezier(.22, 1, .36, 1);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .button { transition: none; }

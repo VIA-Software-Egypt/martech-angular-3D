@@ -31,6 +31,7 @@ function trimmedRequired(control: AbstractControl<string>) {
 export class App {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly formBuilder = inject(NonNullableFormBuilder);
   private readonly language = inject(SiteLanguage);
   private readonly consultation = viewChild.required<ElementRef<HTMLElement>>('consultation');
@@ -61,7 +62,10 @@ export class App {
   });
 
   constructor() {
-    afterNextRender(() => this.watchMotionPreferences());
+    afterNextRender(() => {
+      this.watchMotionPreferences();
+      this.observeSectionReveals();
+    });
     effect(onCleanup => {
       if (!this.tourPlaying() || this.pageHidden()) return;
       const win = this.document.defaultView;
@@ -87,6 +91,24 @@ export class App {
       preference.removeEventListener('change', applyPreference);
       this.document.removeEventListener('visibilitychange', updateVisibility);
     });
+  }
+
+  private observeSectionReveals(): void {
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(entries => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        target.setAttribute('data-scroll-reveal', 'revealed');
+        observer.unobserve(target);
+      }
+    }, { rootMargin: '0px 0px -48px 0px' });
+
+    for (const section of this.host.nativeElement.querySelectorAll('[data-scroll-reveal]')) {
+      section.setAttribute('data-scroll-reveal', 'pending');
+      observer.observe(section);
+    }
+    this.destroyRef.onDestroy(() => observer.disconnect());
   }
 
   leaveTour(event: FocusEvent): void {

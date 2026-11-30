@@ -27,7 +27,7 @@
   </section>
 
   <section class="tour" id="scenes" aria-labelledby="tour-title">
-    <div class="container tour-layout">
+    <div class="container tour-layout" data-scroll-reveal>
       <header class="section-heading">
         <p class="eyebrow">{{ copy.nav.scenes }}</p>
         <h2 id="tour-title">{{ copy.tour.title }} <em>{{ copy.tour.emphasis }}</em></h2>
@@ -73,7 +73,7 @@
   </section>
 
   <section class="engineering" id="engineering" aria-labelledby="engineering-title">
-    <div class="container engineering-layout">
+    <div class="container engineering-layout" data-scroll-reveal>
       <div class="engineering-copy">
         <p class="eyebrow">{{ copy.nav.engineering }}</p>
         <h2 id="engineering-title">{{ copy.engineering.title }}<br><em>{{ copy.engineering.emphasis }}</em></h2>
@@ -97,7 +97,7 @@
   </section>
 
   <section class="solutions section" id="solutions" aria-labelledby="solutions-title">
-    <div class="container">
+    <div class="container" data-scroll-reveal>
       <header class="section-heading">
         <p class="eyebrow">{{ copy.solutions.eyebrow }}</p>
         <h2 id="solutions-title">{{ copy.solutions.title }} <em>{{ copy.solutions.emphasis }}</em></h2>
@@ -116,7 +116,7 @@
   </section>
 
   <section class="technology section" id="technology" aria-labelledby="technology-title">
-    <div class="container split">
+    <div class="container split" data-scroll-reveal>
       <header class="section-heading">
         <p class="eyebrow">{{ copy.brands.eyebrow }}</p>
         <h2 id="technology-title">{{ copy.brands.title }}</h2>
@@ -134,7 +134,7 @@
   </section>
 
   <section class="process section" id="process" aria-labelledby="process-title">
-    <div class="container">
+    <div class="container" data-scroll-reveal>
       <header class="section-heading">
         <p class="eyebrow">{{ copy.process.eyebrow }}</p>
         <h2 id="process-title">{{ copy.process.title }}</h2>
@@ -152,7 +152,7 @@
   </section>
 
   <section class="support" id="support" [attr.aria-label]="copy.support.label">
-    <div class="container support-grid">
+    <div class="container support-grid" data-scroll-reveal>
       <article class="support-card">
         <span class="icon-tile"><mt-icon name="shield"/></span>
         <h2>{{ copy.support.aftercare }}</h2>
@@ -168,7 +168,7 @@
   </section>
 
   <section class="about section" id="about" aria-labelledby="about-title">
-    <div class="container split">
+    <div class="container split" data-scroll-reveal>
       <header class="section-heading">
         <p class="eyebrow">{{ copy.about.eyebrow }}</p>
         <h2 id="about-title">{{ copy.about.title }} <em>{{ copy.about.emphasis }}</em></h2>
@@ -187,7 +187,7 @@
   </section>
 
   <section class="consultation section" id="consultation" #consultation tabindex="-1" aria-labelledby="contact-title">
-    <div class="container split">
+    <div class="container split" data-scroll-reveal>
       <div class="section-copy">
         <p class="eyebrow">{{ formCopy.eyebrow }}</p>
         <h2 id="contact-title">{{ copy.requestConsultation }}<br><em>{{ formCopy.emphasis }}</em></h2>
