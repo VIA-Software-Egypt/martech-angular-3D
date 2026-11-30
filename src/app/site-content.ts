@@ -1,73 +1,321 @@
-export const scenes = [
-  {
-    key: 'day', label: 'الصباح', time: '07:00', title: 'صباح على مهلك.',
-    description: 'ترتفع الستائر تدريجيًا، ويجهّز التكييف المكان على درجة الحرارة اللي تختارها.',
-    features: [
-      { icon: 'curtain', label: 'الستائر' }, { icon: 'climate', label: 'التكييف' },
-      { icon: 'knx', label: 'الأجهزة' },
-    ],
-  },
-  {
-    key: 'night', label: 'المساء', time: '19:00', title: 'المساء بنور أهدى.',
-    description: 'إضاءة دافئة وصوت في الغرف اللي تختارها، بإعداد واحد للمشهد كله.',
-    features: [{ icon: 'light', label: 'الإضاءة' }, { icon: 'audio', label: 'صوت متعدد الغرف' }],
-  },
-  {
-    key: 'away', label: 'خارج البيت', time: '', title: 'اطمّن وإنت برّه.',
-    description: 'تابع الكاميرات والإنتركم، وتحكّم في الدخول من مكانك.',
-    features: [
-      { icon: 'camera', label: 'الكاميرات' }, { icon: 'audio', label: 'الإنتركم' },
-      { icon: 'lock', label: 'التحكّم في الدخول' },
-    ],
-  },
+export const navigation = [
+  { id: 'scenes', path: '/', fragment: 'scenes' },
+  { id: 'engineering', path: '/', fragment: 'engineering' },
+  { id: 'solutions', path: '/', fragment: 'solutions' },
+  { id: 'knx', path: '/knx', fragment: undefined },
+  { id: 'zigbee', path: '/zigbee', fragment: undefined },
+  { id: 'process', path: '/', fragment: 'process' },
+  { id: 'about', path: '/', fragment: 'about' },
 ] as const;
 
-export const navigation = [
-  { id: 'scenes', label: 'جولة في البيت' },
-  { id: 'engineering', label: 'التصميم الهندسي' },
-  { id: 'solutions', label: 'الحلول والخدمات' },
-  { id: 'process', label: 'مراحل التنفيذ' },
-  { id: 'faq', label: 'الأسئلة الشائعة' },
-];
+export const sceneKeys = ['day', 'night', 'away'] as const;
+export const projectTypes = ['villa', 'apartment', 'commercial', 'other'] as const;
+export const projectStages = ['design', 'construction', 'finishing', 'completed'] as const;
 
-export const solutions = [
-  { icon: 'light', title: 'الإضاءة الذكية', detail: 'اضبط السطوع وشغّل مشاهد إضاءة تناسب كل وقت.' },
-  { icon: 'climate', title: 'التحكّم بالتكييف', detail: 'اضبط حرارة كل مساحة وجدول تشغيلها حسب روتينك.' },
-  { icon: 'curtain', title: 'الستائر والأجهزة', detail: 'تحكّم بالستائر والأجهزة المتوافقة من مكان واحد.' },
-  { icon: 'camera', title: 'كاميرات المراقبة', detail: 'تابع المداخل والمساحات التي تهمّك من مكان واحد.' },
-  { icon: 'lock', title: 'الإنتركم والتحكّم بالدخول', detail: 'تواصل مع الزوّار وأدِر الدخول حسب النظام المختار.' },
-  { icon: 'audio', title: 'الصوت متعدد الغرف', detail: 'شغّل الصوت في مساحة واحدة أو وزّعه على عدة غرف.' },
-];
+const en = {
+  title: 'MAR.tech | Your home, one touch away',
+  description: 'MAR.tech designs and installs smart lighting, shading, climate control, and security for homes and businesses in Egypt.',
+  nav: {
+    scenes: 'Home Tour', engineering: 'Engineering', solutions: 'Solutions',
+    knx: 'KNX', zigbee: 'Zigbee', process: 'Process', about: 'About Us',
+  },
+  skipLink: 'Skip to content',
+  homeLink: 'MAR.tech home',
+  mainNav: 'Main navigation',
+  footerNav: 'Footer navigation',
+  menu: 'Main menu',
+  openMenu: 'Open menu',
+  closeMenu: 'Close menu',
+  requestConsultation: 'Request a consultation',
+  hero: {
+    eyebrow: 'Smart home solutions', title: 'Your home,', emphasis: 'one touch away.',
+    description: 'Control lighting, curtains, and climate from one place. We plan the installation and test every scene before handover.',
+    imageAlt: '3D model of a smart living room with recessed lighting, curtains, and a control panel above a floor plan',
+    services: 'Explore our solutions',
+  },
+  tour: {
+    title: 'A scene for', emphasis: 'every moment.',
+    description: 'Choose a scene on the control panel to see the home change.',
+    control: 'Home control panel', tabs: 'Home scenes', features: 'Devices in this scene',
+  },
+  scenes: {
+    day: {
+      label: 'Morning', title: 'Ease into the morning.',
+      description: 'The curtains open gradually while the air conditioning brings the room to your preferred temperature.',
+      features: [
+        { icon: 'curtain', label: 'Curtains' }, { icon: 'climate', label: 'Climate' },
+        { icon: 'knx', label: 'Devices' },
+      ],
+    },
+    night: {
+      label: 'Evening', title: 'Wind down with softer light.',
+      description: 'Set warm lighting and play audio in selected rooms with a single scene.',
+      features: [{ icon: 'light', label: 'Lighting' }, { icon: 'audio', label: 'Multi-room audio' }],
+    },
+    away: {
+      label: 'Away', title: 'Check in while you’re out.',
+      description: 'Check your cameras and intercom, and manage access while you’re away.',
+      features: [
+        { icon: 'camera', label: 'Cameras' }, { icon: 'audio', label: 'Intercom' },
+        { icon: 'lock', label: 'Access control' },
+      ],
+    },
+  },
+  engineering: {
+    title: 'Design starts', emphasis: 'with the floor plan.',
+    description: 'We review your plans and cable routes with you and coordinate control points and equipment before installation.',
+    caption: '3D model showing the building layers and wiring network.',
+    layers: 'Engineering design layers', floorPlan: 'Architectural plan',
+    controlPoints: 'Devices and control points', network: 'Wiring network',
+    action: 'Discuss your floor plan',
+  },
+  solutions: {
+    eyebrow: 'Solutions and services', title: 'Smarter control', emphasis: 'in every space',
+    description: 'Choose the systems you need and bring them together around your daily routine.',
+    cards: [
+      { icon: 'light', title: 'Smart lighting', detail: 'Adjust brightness and set lighting scenes for different times of day.' },
+      { icon: 'climate', title: 'Climate control', detail: 'Set the temperature and schedule for each space around your routine.' },
+      { icon: 'curtain', title: 'Curtains and devices', detail: 'Manage compatible curtains and devices from one place.' },
+      { icon: 'camera', title: 'Security cameras', detail: 'Monitor entrances and the spaces that matter to you.' },
+      { icon: 'lock', title: 'Intercom and access control', detail: 'Talk to visitors and manage entry through your chosen system.' },
+      { icon: 'audio', title: 'Multi-room audio', detail: 'Play audio in one room or share it across several spaces.' },
+    ],
+  },
+  brands: {
+    eyebrow: 'Control interfaces', title: 'Devices for your project',
+    description: 'Orvibo and Interra are examples of the control interfaces we feature. We work with any brand whose devices fit your system and project requirements.',
+    cards: [
+      { name: 'Orvibo', detail: 'Touchscreens for viewing scenes and managing devices around the home.' },
+      { name: 'Interra', detail: 'Control panels for lighting, curtains, and climate.' },
+    ],
+  },
+  process: {
+    eyebrow: 'Project stages', title: 'From first consultation to handover',
+    steps: [
+      { title: 'Consultation and design', detail: 'We review your priorities and plans to identify control points and systems.' },
+      { title: 'Supply and installation', detail: 'We coordinate supply and installation with your electrical and finishing teams.' },
+      { title: 'Programming and testing', detail: 'We program scenes and test how the systems work together.' },
+      { title: 'Commissioning and handover', detail: 'We walk you through the system and show you how to use it.' },
+    ],
+  },
+  support: {
+    label: 'Support and collaboration', aftercare: 'Support after handover',
+    aftercareDetail: 'We help you operate and maintain the system after handover. Your project proposal sets out the warranty coverage.',
+    partners: 'For architects and interior designers',
+    partnersDetail: 'We work with you from the design stage to coordinate plans, control points, and site preparations before installation.',
+    action: 'Discuss a collaboration',
+  },
+  about: {
+    eyebrow: 'About MAR.tech', title: 'Quality workmanship', emphasis: 'sets us apart.',
+    description: 'Our vision is to make smart homes in Egypt easy to use and dependable every day. We design each system around the way you live, from the first control point to the final scene.',
+    standards: 'Our standards for every project',
+    checklist: [
+      'We review the plans and wiring before installation.',
+      'We test the devices and scenes together before handover.',
+      'We show you how the system works and support you after handover.',
+    ],
+  },
+  consultation: {
+    eyebrow: 'Get in touch', emphasis: 'for your project.',
+    description: 'Tell us what you’re working on and what stage you’re at. We’ll get in touch to understand what you need and discuss the next step.',
+    received: 'We received your request.',
+    confirmation: 'The MAR.tech team will contact you on the phone number you provided.',
+    returnHome: 'Back to top', formTitle: 'Project details',
+    name: 'Full name', namePlaceholder: 'Your full name',
+    phone: 'Phone number', phonePlaceholder: 'Include the country code',
+    projectType: 'Project type', chooseType: 'Select type',
+    projectStage: 'Project stage', chooseStage: 'Select stage',
+    location: 'Project location', locationPlaceholder: 'City or area',
+    inquiry: 'Tell us what you need', optional: '(optional)',
+    inquiryPlaceholder: 'Describe your project and the systems you’d like to control',
+    submitting: 'Sending…', submit: 'Send consultation request',
+    privacy: 'We use your information to contact you about this request.',
+    sendError: 'We couldn’t send your request. Please try again.',
+    connectionError: 'We couldn’t reach the consultation service. Please try again.',
+    types: { villa: 'Villa', apartment: 'Apartment', commercial: 'Commercial', other: 'Other' },
+    stages: { design: 'Design', construction: 'Construction', finishing: 'Finishing', completed: 'Completed' },
+    errors: {
+      name: 'Enter your full name in 100 characters or fewer.',
+      phone: 'Enter a valid phone number so we can reach you.',
+      projectType: 'Select a project type.', projectStage: 'Select a project stage.',
+      location: 'Enter the city or area in 120 characters or fewer.',
+      inquiry: 'Enter your inquiry in 1,500 characters or fewer.',
+    },
+  },
+  protocolPage: { home: 'Home', eyebrow: 'Smart home systems', action: 'Discuss your project' },
+  protocols: {
+    knx: {
+      title: 'Integrated control from the design stage',
+      detail: 'A wired KNX installation uses a dedicated cable to connect the building’s control devices. We review your plans early to map cable routes and locate switches, sensors, and controllers for lighting and curtains.',
+      cards: [
+        { icon: 'plan', title: 'Wiring plan', detail: 'We coordinate control points and cable routes with your electrical and finishing teams before work begins.' },
+        { icon: 'light', title: 'Scene programming', detail: 'We can program compatible lighting, curtains, and climate controls to work together in the scenes you choose.' },
+        { icon: 'shield', title: 'Testing before handover', detail: 'We check every control point and test the scenes with you on site.' },
+      ],
+    },
+    zigbee: {
+      title: 'Wireless control for compatible devices',
+      detail: 'Zigbee connects compatible lights, sensors, and switches on a wireless network set up by a controller. It can suit finished homes once we’ve assessed coverage and the equipment already in place.',
+      cards: [
+        { icon: 'wireless', title: 'Coverage in every room', detail: 'We place the controller and devices that extend coverage based on the layout of your rooms.' },
+        { icon: 'layers', title: 'Device compatibility', detail: 'We check which device features work with the controller before choosing equipment.' },
+        { icon: 'shield', title: 'On-site testing', detail: 'We test how devices and sensors respond in their installed locations before handover.' },
+      ],
+    },
+  },
+};
 
-export const technology = [
-  { name: 'ORVIBO', category: 'علامة تجارية', detail: 'واجهات تحكّم وأجهزة للمنزل الذكي.' },
-  { name: 'Interra', category: 'علامة تجارية', detail: 'لوحات تحكّم وأجهزة متوافقة مع KNX.' },
-  { name: 'KNX', category: 'تقنية تكامل', detail: 'معيار لأتمتة المباني وربط أنظمتها.' },
-  { name: 'Zigbee', category: 'تقنية تكامل', detail: 'اتصال لاسلكي بين الأجهزة المتوافقة.' },
-];
+const ar: typeof en = {
+  title: 'MAR.tech | كل تفاصيل بيتك بلمسة واحدة',
+  description: 'MAR.tech تصمّم وتنفّذ أنظمة ذكية للإضاءة والستائر والتكييف والأمان للمساحات السكنية والتجارية في مصر.',
+  nav: {
+    scenes: 'جولة في البيت', engineering: 'التصميم الهندسي', solutions: 'الحلول',
+    knx: 'KNX', zigbee: 'Zigbee', process: 'مراحل التنفيذ', about: 'عن الشركة',
+  },
+  skipLink: 'انتقل إلى المحتوى',
+  homeLink: 'MAR.tech، الصفحة الرئيسية',
+  mainNav: 'التنقل الرئيسي',
+  footerNav: 'روابط تذييل الصفحة',
+  menu: 'القائمة الرئيسية',
+  openMenu: 'افتح القائمة',
+  closeMenu: 'أغلق القائمة',
+  requestConsultation: 'اطلب استشارة',
+  hero: {
+    eyebrow: 'حلول المنازل الذكية', title: 'كل تفاصيل بيتك', emphasis: 'بلمسة واحدة.',
+    description: 'تحكّم في الإضاءة والستائر والتكييف من مكان واحد، بتنفيذ مدروس واختبار لكل مشهد قبل التسليم.',
+    imageAlt: 'مجسّم لغرفة معيشة ذكية بإضاءة مخفية وستائر ولوحة تحكّم، يعلو مخطّطًا هندسيًا',
+    services: 'استكشف خدماتنا',
+  },
+  tour: {
+    title: 'مشهد يناسب', emphasis: 'كل لحظة.',
+    description: 'اختار مشهد من لوحة التحكّم وشوف البيت بيتغيّر قدامك.',
+    control: 'لوحة تحكّم البيت', tabs: 'مشاهد البيت', features: 'أجهزة المشهد',
+  },
+  scenes: {
+    day: {
+      label: 'الصباح', title: 'صباح على مهلك.',
+      description: 'ترتفع الستائر تدريجيًا، ويجهّز التكييف المكان على درجة الحرارة اللي تختارها.',
+      features: [
+        { icon: 'curtain', label: 'الستائر' }, { icon: 'climate', label: 'التكييف' },
+        { icon: 'knx', label: 'الأجهزة' },
+      ],
+    },
+    night: {
+      label: 'المساء', title: 'المساء بنور أهدى.',
+      description: 'إضاءة دافئة وصوت في الغرف اللي تختارها، بإعداد واحد للمشهد كله.',
+      features: [{ icon: 'light', label: 'الإضاءة' }, { icon: 'audio', label: 'صوت متعدد الغرف' }],
+    },
+    away: {
+      label: 'خارج البيت', title: 'اطمّن وإنت برّه.',
+      description: 'تابع الكاميرات والإنتركم، وتحكّم في الدخول من مكانك.',
+      features: [
+        { icon: 'camera', label: 'الكاميرات' }, { icon: 'audio', label: 'الإنتركم' },
+        { icon: 'lock', label: 'التحكّم في الدخول' },
+      ],
+    },
+  },
+  engineering: {
+    title: 'التصميم يبدأ', emphasis: 'من المخطّط.',
+    description: 'نراجع معك المخططات ومسارات التوصيلات، وننسّق نقاط التحكّم والتجهيزات قبل التركيب.',
+    caption: 'مجسّم يوضّح طبقات المبنى وشبكة التوصيلات.',
+    layers: 'طبقات التصميم الهندسي', floorPlan: 'المخطّط المعماري',
+    controlPoints: 'الأجهزة ونقاط التحكّم', network: 'شبكة الربط',
+    action: 'ناقش مخطّط مشروعك',
+  },
+  solutions: {
+    eyebrow: 'الحلول والخدمات', title: 'تحكّم أذكى', emphasis: 'في كل مساحة',
+    description: 'اختر الأنظمة اللي تحتاجها، واربطها في تجربة واحدة تناسب روتينك.',
+    cards: [
+      { icon: 'light', title: 'الإضاءة الذكية', detail: 'اضبط السطوع وشغّل مشاهد إضاءة تناسب كل وقت.' },
+      { icon: 'climate', title: 'التحكّم بالتكييف', detail: 'اضبط حرارة كل مساحة وجدول تشغيلها حسب روتينك.' },
+      { icon: 'curtain', title: 'الستائر والأجهزة', detail: 'تحكّم بالستائر والأجهزة المتوافقة من مكان واحد.' },
+      { icon: 'camera', title: 'كاميرات المراقبة', detail: 'تابع المداخل والمساحات التي تهمّك من مكان واحد.' },
+      { icon: 'lock', title: 'الإنتركم والتحكّم بالدخول', detail: 'تواصل مع الزوّار وأدِر الدخول حسب النظام المختار.' },
+      { icon: 'audio', title: 'الصوت متعدد الغرف', detail: 'شغّل الصوت في مساحة واحدة أو وزّعه على عدة غرف.' },
+    ],
+  },
+  brands: {
+    eyebrow: 'واجهات التحكّم', title: 'أجهزة تناسب مشروعك',
+    description: 'بنعرض Orvibo وInterra كأمثلة لواجهات التحكّم. بنشتغل مع أي علامة أجهزتها متوافقة مع النظام ومتطلبات مشروعك.',
+    cards: [
+      { name: 'Orvibo', detail: 'شاشات لعرض المشاهد والتحكّم في أجهزة البيت.' },
+      { name: 'Interra', detail: 'لوحات تحكّم للإضاءة والستائر والتكييف.' },
+    ],
+  },
+  process: {
+    eyebrow: 'مراحل تنفيذ المشروع', title: 'من أول استشارة للتسليم',
+    steps: [
+      { title: 'الاستشارة والتصميم', detail: 'نفهم احتياجك ونراجع المخططات لتحديد النقاط والأنظمة.' },
+      { title: 'التوريد والتركيب', detail: 'ننسّق التوريد والتركيب مع فرق الكهرباء والتشطيب.' },
+      { title: 'البرمجة والاختبار', detail: 'نبرمج المشاهد ونختبر تشغيل الأنظمة مع بعض.' },
+      { title: 'التشغيل والتسليم', detail: 'نراجع التشغيل معك ونشرح لك طريقة الاستخدام.' },
+    ],
+  },
+  support: {
+    label: 'الدعم والتعاون', aftercare: 'الدعم بعد التسليم',
+    aftercareDetail: 'نساعدك في التشغيل والصيانة بعد التسليم. وتتحدّد تغطية الضمان في عرض المشروع.',
+    partners: 'للمهندسين ومصممي الديكور',
+    partnersDetail: 'نتعاون من مرحلة التصميم لتنسيق المخططات ونقاط التحكّم وتجهيزات الموقع قبل التنفيذ.',
+    action: 'تواصل بخصوص التعاون',
+  },
+  about: {
+    eyebrow: 'عن MAR.tech', title: 'جودة التنفيذ', emphasis: 'هي اللي بتميّزنا.',
+    description: 'رؤيتنا في MAR.tech إن البيت الذكي في مصر يبقى سهل الاستخدام ويعتمد عليه كل يوم. بنصمّم كل نظام حول طريقة عيشك، من اختيار نقاط التحكّم لحد ضبط المشاهد.',
+    standards: 'معاييرنا في كل مشروع',
+    checklist: [
+      'بنراجع المخطّط والتوصيلات قبل التركيب.',
+      'بنختبر الأجهزة والمشاهد مع بعض قبل التسليم.',
+      'بنراجع التشغيل معك وبندعمك بعد التسليم.',
+    ],
+  },
+  consultation: {
+    eyebrow: 'التواصل', emphasis: 'لمشروعك.',
+    description: 'شاركنا تفاصيل مشروعك ومرحلته. هنتواصل معك عشان نفهم احتياجك ونناقش الخطوة الجاية.',
+    received: 'استلمنا طلبك.',
+    confirmation: 'فريق MAR.tech هيتواصل معك على رقم الهاتف اللي سجلته.',
+    returnHome: 'العودة لبداية الصفحة', formTitle: 'بيانات المشروع',
+    name: 'الاسم الكامل', namePlaceholder: 'الاسم بالكامل',
+    phone: 'رقم الهاتف', phonePlaceholder: 'اكتب الرقم مع رمز الدولة',
+    projectType: 'نوع المشروع', chooseType: 'اختر النوع',
+    projectStage: 'مرحلة المشروع', chooseStage: 'اختر المرحلة',
+    location: 'موقع المشروع', locationPlaceholder: 'المدينة أو المنطقة',
+    inquiry: 'تفاصيل طلبك', optional: '(اختياري)',
+    inquiryPlaceholder: 'احكيلنا عن مشروعك وإيه الأنظمة اللي حابب تتحكّم فيها',
+    submitting: 'جاري الإرسال…', submit: 'إرسال طلب الاستشارة',
+    privacy: 'نستخدم بياناتك للتواصل معك بخصوص الطلب.',
+    sendError: 'تعذّر إرسال الطلب. جرّب مرة تانية.',
+    connectionError: 'تعذّر الاتصال بخدمة الاستشارات. جرّب مرة تانية.',
+    types: { villa: 'فيلا', apartment: 'شقّة', commercial: 'تجاري', other: 'أخرى' },
+    stages: { design: 'التصميم', construction: 'الإنشاء', finishing: 'التشطيب', completed: 'مكتمل' },
+    errors: {
+      name: 'اكتب اسمك الكامل، بحد أقصى 100 حرف.',
+      phone: 'اكتب رقم هاتف صحيح عشان نقدر نتواصل معك.',
+      projectType: 'اختر نوع المشروع.', projectStage: 'اختر مرحلة المشروع.',
+      location: 'اكتب المدينة أو المنطقة، بحد أقصى 120 حرفًا.',
+      inquiry: 'اكتب تفاصيل الطلب في 1500 حرف أو أقل.',
+    },
+  },
+  protocolPage: { home: 'الصفحة الرئيسية', eyebrow: 'أنظمة المنزل الذكي', action: 'ناقش احتياجات مشروعك' },
+  protocols: {
+    knx: {
+      title: 'تحكّم متكامل من مرحلة التصميم',
+      detail: 'في تنفيذ KNX السلكي، بيربط كابل مخصّص أجهزة التحكّم في المبنى. بنراجع مخطّط المشروع من بدري عشان نحدد مسارات الكابلات ومواقع المفاتيح والحساسات ومشغّلات الإضاءة والستائر.',
+      cards: [
+        { icon: 'plan', title: 'تخطيط التمديدات', detail: 'بننسّق توزيع نقاط التحكّم ومسارات الكابلات مع فرق الكهرباء والتشطيب قبل التنفيذ.' },
+        { icon: 'light', title: 'برمجة المشاهد', detail: 'نقدر نبرمج الإضاءة والستائر والتكييف المتوافق عشان يشتغلوا مع بعض في المشهد اللي تختاره.' },
+        { icon: 'shield', title: 'اختبار قبل التسليم', detail: 'بنراجع تشغيل كل نقطة تحكّم ونختبر المشاهد معك في الموقع.' },
+      ],
+    },
+    zigbee: {
+      title: 'تحكّم لاسلكي للأجهزة المتوافقة',
+      detail: 'بيربط Zigbee الإضاءة والحساسات والمفاتيح المتوافقة لاسلكيًا من خلال شبكة تبدأ من وحدة تحكّم. ممكن يناسب البيوت المتشطبة بعد مراجعة التغطية والتجهيزات الموجودة.',
+      cards: [
+        { icon: 'wireless', title: 'التغطية في كل غرفة', detail: 'بنحدّد مكان وحدة التحكّم والأجهزة اللي بتساعد في توسيع تغطية الشبكة حسب توزيع الغرف.' },
+        { icon: 'layers', title: 'توافق الأجهزة', detail: 'بنراجع توافق كل جهاز ووظائفه مع وحدة التحكّم قبل اختياره.' },
+        { icon: 'shield', title: 'اختبار في الموقع', detail: 'بنختبر استجابة الأجهزة والحساسات في أماكن تركيبها قبل التسليم.' },
+      ],
+    },
+  },
+};
 
-export const processSteps = [
-  { title: 'الاستشارة والتصميم', detail: 'نفهم احتياجك ونراجع المخططات لتحديد النقاط والأنظمة.' },
-  { title: 'التوريد والتركيب', detail: 'ننسّق التوريد والتركيب مع فرق الكهرباء والتشطيب.' },
-  { title: 'البرمجة والاختبار', detail: 'نبرمج المشاهد ونختبر تشغيل الأنظمة مع بعض.' },
-  { title: 'التشغيل والتسليم', detail: 'نراجع التشغيل معك ونشرح لك طريقة الاستخدام.' },
-];
-
-export const questions = [
-  { question: 'متى أبدأ التخطيط للمنزل الذكي؟',
-    answer: 'الأفضل أثناء التصميم أو قبل أعمال الكهرباء والتشطيب، عشان نحدّد التمديدات ونقاط التحكّم والمواقع المناسبة للأجهزة مبكرًا.' },
-  { question: 'هل أقدر أركّب النظام بعد التشطيب؟',
-    answer: 'نعم، قد تناسب بعض المشروعات حلول لاسلكية أو تجهيزات تستفيد من البنية الموجودة. نحدّد الخيارات بعد مراجعة الموقع والأنظمة المطلوبة.' },
-  { question: 'إيه اللي يحدّد تكلفة المشروع؟',
-    answer: 'تعتمد التكلفة على مساحة المشروع وعدد نقاط التحكّم ونوع التجهيزات ونطاق التركيب والبرمجة. نحدّد النطاق بعد الاستشارة.' },
-];
-
-export const projectTypes = [
-  { value: 'villa', label: 'فيلا' }, { value: 'apartment', label: 'شقّة' },
-  { value: 'commercial', label: 'تجاري' }, { value: 'other', label: 'أخرى' },
-];
-
-export const projectStages = [
-  { value: 'design', label: 'التصميم' }, { value: 'construction', label: 'الإنشاء' },
-  { value: 'finishing', label: 'التشطيب' }, { value: 'completed', label: 'مكتمل' },
-];
+export const translations = { en, ar };

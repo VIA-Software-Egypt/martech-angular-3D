@@ -1,0 +1,54 @@
+@let copy = language.text();
+<a class="skip-link" href="#main">{{ copy.skipLink }}</a>
+<header class="site-header" #siteHeader>
+  <div class="container header-inner">
+    <a class="logo" routerLink="/" fragment="intro" [attr.aria-label]="copy.homeLink">
+      <img src="media/brand-dark.png" width="169" height="36" alt="MAR.tech">
+    </a>
+    <nav class="desktop-nav" [attr.aria-label]="copy.mainNav">
+      @for (link of navigation; track link.id) {
+        <a [routerLink]="link.path" [fragment]="link.fragment" routerLinkActive="active"
+          [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'exact', queryParams: 'ignored', matrixParams: 'ignored' }"
+          [ariaCurrentWhenActive]="link.fragment ? 'location' : 'page'"><bdi>{{ copy.nav[link.id] }}</bdi></a>
+      }
+    </nav>
+    <div class="header-actions">
+      <a class="header-cta" routerLink="/" fragment="consultation">{{ copy.requestConsultation }}</a>
+      <button class="language-button" type="button" [attr.lang]="language.rtl() ? 'en' : 'ar'" dir="auto"
+        (click)="language.setLanguage(language.rtl() ? 'en' : 'ar')">{{ language.rtl() ? 'English' : 'العربية' }}</button>
+      <button class="menu-button" type="button" [attr.aria-label]="copy.openMenu" aria-controls="site-menu"
+        [attr.aria-expanded]="menuOpen()" (click)="openMenu()"><mt-icon name="menu"/></button>
+    </div>
+  </div>
+</header>
+<dialog id="site-menu" class="site-menu" #menuDialog (close)="menuOpen.set(false)"
+  (click)="$event.target === menuDialog && closeMenu()" [attr.aria-label]="copy.menu">
+  <div class="menu-content">
+    <div class="menu-heading">
+      <img src="media/brand-dark.png" width="144" height="31" alt="MAR.tech">
+      <button class="menu-button" type="button" [attr.aria-label]="copy.closeMenu" (click)="closeMenu()"><mt-icon name="close"/></button>
+    </div>
+    <nav [attr.aria-label]="copy.mainNav">
+      @for (link of navigation; track link.id) {
+        <a [routerLink]="link.path" [fragment]="link.fragment" (click)="closeMenu()"><bdi>{{ copy.nav[link.id] }}</bdi></a>
+      }
+    </nav>
+    <a class="button button-primary" routerLink="/" fragment="consultation" (click)="closeMenu()">{{ copy.requestConsultation }}</a>
+  </div>
+</dialog>
+
+<router-outlet/>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="logo" routerLink="/" fragment="intro" [attr.aria-label]="copy.homeLink">
+      <img src="media/brand-dark.png" width="148" height="32" loading="lazy" alt="MAR.tech">
+    </a>
+    <nav class="footer-nav" [attr.aria-label]="copy.footerNav">
+      <a routerLink="/" fragment="solutions">{{ copy.nav.solutions }}</a>
+      <a routerLink="/" fragment="engineering">{{ copy.nav.engineering }}</a>
+      <a routerLink="/" fragment="about">{{ copy.nav.about }}</a>
+    </nav>
+    <small dir="ltr">© MAR.tech</small>
+  </div>
+</footer>

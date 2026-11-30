@@ -9,7 +9,7 @@ import { validateConsultation } from './consultations.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const browser = resolve(root, 'dist', 'martech-angular', 'browser');
 const defaultRequestFile = resolve(root, 'data', 'consultations.jsonl');
-const maxBody = 8192;
+const maxBody = 16_384;
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png',
@@ -63,7 +63,8 @@ async function recordConsultation(request, response, requestFile) {
 
 async function serveStatic(request, response, path) {
   if (!['GET', 'HEAD'].includes(request.method)) return json(response, 405, { ok: false });
-  const target = resolve(browser, '.' + (path === '/' ? '/index.html' : path));
+  const page = /^\/(?:knx\/?|zigbee\/?)?$/.test(path);
+  const target = resolve(browser, '.' + (page ? '/index.html' : path));
   if (!target.startsWith(browser + sep)) return json(response, 404, { ok: false });
 
   const file = await stat(target, { throwIfNoEntry: false }).catch(() => undefined);

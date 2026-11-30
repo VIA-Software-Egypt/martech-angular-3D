@@ -6,10 +6,9 @@ import {
 import {
   AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, Validators,
 } from '@angular/forms';
-import {
-  navigation, processSteps, projectStages, projectTypes, questions, scenes, solutions, technology,
-} from './site-content';
+import { projectStages, projectTypes, sceneKeys } from './site-content';
 import { SiteIcon } from './site-icon';
+import { SiteLanguage } from './site-language';
 
 function phoneValidator(control: AbstractControl<string>) {
   const normalized = control.value
@@ -24,7 +23,7 @@ function trimmedRequired(control: AbstractControl<string>) {
 }
 
 @Component({
-  selector: 'app-root',
+  selector: 'mt-home',
   imports: [ReactiveFormsModule, SiteIcon],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -33,37 +32,32 @@ export class App {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   private readonly formBuilder = inject(NonNullableFormBuilder);
-  private readonly menuDialog = viewChild.required<ElementRef<HTMLDialogElement>>('menuDialog');
+  private readonly language = inject(SiteLanguage);
   private readonly consultation = viewChild.required<ElementRef<HTMLElement>>('consultation');
   private readonly pageHidden = signal(false);
   private readonly tourAuto = signal(true);
 
-  readonly navigation = navigation;
-  readonly scenes = scenes;
-  readonly solutions = solutions;
-  readonly technology = technology;
-  readonly processSteps = processSteps;
-  readonly questions = questions;
+  readonly text = this.language.text;
+  readonly sceneKeys = sceneKeys;
   readonly projectTypes = projectTypes;
   readonly projectStages = projectStages;
-  readonly menuOpen = signal(false);
   readonly motionEnabled = signal(false);
   readonly tourFocused = signal(false);
   readonly tourPlaying = computed(() => this.motionEnabled() && this.tourAuto() && !this.tourFocused());
   readonly sceneIndex = signal(0);
-  readonly scene = computed(() => scenes[this.sceneIndex()]);
-  readonly expandedQuestion = signal<number | null>(0);
+  readonly sceneKey = computed(() => sceneKeys[this.sceneIndex()]);
   readonly submitted = signal(false);
   readonly sending = signal(false);
   readonly sent = signal(false);
-  readonly requestError = signal('');
-  readonly serverFieldErrors = signal<Record<string, string>>({});
+  readonly requestError = signal<'sendError' | 'connectionError' | null>(null);
+  private readonly serverFieldErrors = signal<string[]>([]);
   readonly form = this.formBuilder.group({
     name: ['', [trimmedRequired, Validators.maxLength(100)]],
     phone: ['', [phoneValidator, Validators.maxLength(28)]],
     projectType: ['', Validators.required],
     projectStage: ['', Validators.required],
     location: ['', [trimmedRequired, Validators.maxLength(120)]],
+    inquiry: ['', Validators.maxLength(1500)],
   });
 
   constructor() {
@@ -73,7 +67,7 @@ export class App {
       const win = this.document.defaultView;
       if (!win) return;
       const timer = win.setInterval(() => {
-        this.sceneIndex.update(index => (index + 1) % scenes.length);
+        this.sceneIndex.update(index => (index + 1) % sceneKeys.length);
       }, 6500);
       onCleanup(() => win.clearInterval(timer));
     });
@@ -106,58 +100,39 @@ export class App {
   }
 
   onSceneKey(event: KeyboardEvent, index: number): void {
-    const last = scenes.length - 1;
+    const count = sceneKeys.length;
+    const previous = (index + count - 1) % count;
+    const following = (index + 1) % count;
+    const rtl = this.language.rtl();
     const positions: Record<string, number> = {
-      ArrowLeft: (index + 1) % scenes.length,
-      ArrowRight: (index + last) % scenes.length,
+      ArrowLeft: rtl ? following : previous,
+      ArrowRight: rtl ? previous : following,
       Home: 0,
-      End: last,
+      End: count - 1,
     };
     const next = positions[event.key];
     if (next === undefined) return;
     event.preventDefault();
     this.chooseScene(next);
-    this.document.getElementById('tab-' + scenes[next].key)?.focus({ preventScroll: true });
-  }
-
-  openMenu(): void {
-    this.menuOpen.set(true);
-    this.menuDialog().nativeElement.showModal();
-  }
-
-  closeMenu(): void {
-    if (this.menuDialog().nativeElement.open) this.menuDialog().nativeElement.close();
-  }
-
-  toggleQuestion(index: number): void {
-    this.expandedQuestion.update(current => current === index ? null : index);
+    this.document.getElementById('tab-' + sceneKeys[next])?.focus({ preventScroll: true });
   }
 
   clearServerError(field: keyof typeof this.form.controls): void {
-    if (!this.serverFieldErrors()[field]) return;
-    this.serverFieldErrors.update(errors => ({ ...errors, [field]: '' }));
+    if (!this.serverFieldErrors().includes(field)) return;
+    this.serverFieldErrors.update(fields => fields.filter(key => key !== field));
   }
 
   fieldError(field: keyof typeof this.form.controls): string {
-    const server = this.serverFieldErrors()[field];
-    if (server) return server;
     const control = this.form.controls[field];
-    if ((!this.submitted() && !control.touched) || !control.invalid) return '';
-    const messages = {
-      name: 'اكتب اسمك الكامل.',
-      phone: 'اكتب رقم هاتف صحيح عشان نقدر نتواصل معك.',
-      projectType: 'اختر نوع المشروع.',
-      projectStage: 'اختر مرحلة المشروع.',
-      location: 'اكتب المدينة أو المنطقة.',
-    };
-    return messages[field];
+    const invalid = this.serverFieldErrors().includes(field) || (control.invalid && (this.submitted() || control.touched));
+    return invalid ? this.text().consultation.errors[field] : '';
   }
 
   async sendConsultation(): Promise<void> {
     if (this.sending() || this.sent()) return;
     this.submitted.set(true);
-    this.requestError.set('');
-    this.serverFieldErrors.set({});
+    this.requestError.set(null);
+    this.serverFieldErrors.set([]);
     if (this.form.invalid) {
       this.document.getElementById(Object.keys(this.form.controls).find(key => this.form.get(key)?.invalid) ?? '')?.focus();
       return;
@@ -173,8 +148,9 @@ export class App {
       });
       const result = await response.json();
       if (response.status === 422 && result.errors) {
-        this.serverFieldErrors.set(result.errors);
-        this.document.getElementById(Object.keys(result.errors)[0])?.focus();
+        const fields = Object.keys(result.errors);
+        this.serverFieldErrors.set(fields);
+        this.document.getElementById(fields[0])?.focus();
       } else if (response.ok && result.ok === true) {
         this.sent.set(true);
         this.form.reset();
@@ -182,10 +158,10 @@ export class App {
           this.consultation().nativeElement.focus({ preventScroll: true });
         });
       } else {
-        this.requestError.set('تعذّر إرسال الطلب. جرّب مرة تانية.');
+        this.requestError.set('sendError');
       }
     } catch {
-      this.requestError.set('تعذّر الاتصال بخدمة الاستشارات. جرّب مرة تانية.');
+      this.requestError.set('connectionError');
     } finally {
       this.sending.set(false);
     }

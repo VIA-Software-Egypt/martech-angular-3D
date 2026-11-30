@@ -45,5 +45,15 @@ export function validateConsultation(values) {
     errors.location = 'اكتب المدينة أو المنطقة، بحد أقصى 120 حرفًا.';
   }
 
+  if (values && Object.hasOwn(values, 'inquiry')) {
+    const inquiry = values.inquiry;
+    if (typeof inquiry !== 'string' || inquiry.length > 1500) {
+      errors.inquiry = 'اكتب تفاصيل الطلب في 1500 حرف أو أقل.';
+    } else {
+      const detail = inquiry.trim();
+      if (detail) data.inquiry = detail;
+    }
+  }
+
   return { data, errors };
 }

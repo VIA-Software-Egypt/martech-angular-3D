@@ -21,8 +21,6 @@ import { Component, input } from '@angular/core';
         @case ('layers') { <path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5"/> }
         @case ('shield') { <path d="m12 3 7 3v5c0 4.6-2.9 7.9-7 10-4.1-2.1-7-5.4-7-10V6zM9 12l2 2 4-4"/> }
         @case ('plan') { <path d="M4 5h16v14H4zm0 6h8V5m0 6v8m4-8h4m-4 0v4"/> }
-        @case ('plus') { <path d="M5 12h14m-7-7v14"/> }
-        @case ('minus') { <path d="M5 12h14"/> }
         @case ('check') { <path d="m5 12 4.5 4.5L19 7"/><circle cx="19" cy="7" r="1.4"/> }
       }
     </svg>

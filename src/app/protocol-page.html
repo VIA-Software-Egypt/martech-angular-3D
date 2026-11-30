@@ -1,0 +1,23 @@
+@let copy = text();
+@let content = protocol();
+<main class="protocol section" id="main" tabindex="-1" aria-labelledby="protocol-name">
+  <div class="container">
+    <a class="back-link" routerLink="/">{{ copy.protocolPage.home }}</a>
+    <header class="protocol-heading">
+      <p class="eyebrow">{{ copy.protocolPage.eyebrow }}</p>
+      <h1 id="protocol-name"><bdi>{{ copy.nav[protocolId] }}</bdi></h1>
+      <h2>{{ content.title }}</h2>
+      <p class="lede">{{ content.detail }}</p>
+    </header>
+    <div class="solutions-grid protocol-grid">
+      @for (card of content.cards; track card.icon) {
+        <article class="solution-card">
+          <span class="icon-tile"><mt-icon [name]="card.icon"/></span>
+          <h3>{{ card.title }}</h3>
+          <p>{{ card.detail }}</p>
+        </article>
+      }
+    </div>
+    <a class="button button-primary protocol-cta" routerLink="/" fragment="consultation">{{ copy.protocolPage.action }}</a>
+  </div>
+</main>

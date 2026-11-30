@@ -1,0 +1,42 @@
+import { ChangeDetectionStrategy, Component, ElementRef, effect, inject, signal, viewChild } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
+import { Title } from '@angular/platform-browser';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { navigation } from './site-content';
+import { SiteIcon } from './site-icon';
+import { SiteLanguage } from './site-language';
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, SiteIcon],
+  templateUrl: './site-shell.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SiteShell {
+  private readonly header = viewChild<ElementRef<HTMLElement>>('siteHeader');
+  private readonly menuDialog = viewChild.required<ElementRef<HTMLDialogElement>>('menuDialog');
+
+  readonly navigation = navigation;
+  readonly menuOpen = signal(false);
+  readonly language = inject(SiteLanguage);
+
+  constructor() {
+    inject(ViewportScroller).setOffset(() => [0, this.header()?.nativeElement.offsetHeight ?? 0]);
+    const router = inject(Router);
+    const title = inject(Title);
+    effect(() => {
+      const homeTitle = this.language.text().title;
+      const route = router.lastSuccessfulNavigation() ? router.routerState.snapshot.root.firstChild : null;
+      title.setTitle(route?.title ?? homeTitle);
+    });
+  }
+
+  openMenu(): void {
+    this.menuDialog().nativeElement.showModal();
+    this.menuOpen.set(true);
+  }
+
+  closeMenu(): void {
+    this.menuDialog().nativeElement.close();
+  }
+}

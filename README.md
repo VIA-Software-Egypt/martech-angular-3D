@@ -1,6 +1,6 @@
 # MAR.tech Angular
 
-The project was generated with Angular CLI. It serves an Arabic, mobile-first site with time-based animations for the pavilion, house tour, and engineering layers. It respects the system's reduced-motion preference, and selecting a scene keeps the tour on that scene.
+The project was generated with Angular CLI. The mobile-first site opens in English by default and remembers the visitor’s English or Arabic selection in their browser. It respects the system's reduced-motion preference, and selecting a scene keeps the tour on that scene.
 
 ## Build and run
 
