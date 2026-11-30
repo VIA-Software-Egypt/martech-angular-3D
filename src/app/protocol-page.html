@@ -18,6 +18,34 @@
         </article>
       }
     </div>
+    <section class="product-gallery" aria-labelledby="protocol-products">
+      <h2 id="protocol-products">{{ copy.protocolPage.gallery }}</h2>
+      <div class="product-brands">
+        @for (brand of brands; track brand.name) {
+          <article class="product-brand">
+            <h3><bdi>{{ brand.name }}</bdi></h3>
+            <div class="brand-products" [class.brand-products-wide]="brand.photos.length > 2">
+              @for (photo of brand.photos; track photo.id) {
+                @let label = copy.protocolPage.photos[photo.id];
+                <figure class="product-photo" data-scroll-reveal>
+                  <div class="product-image" [class.product-image-cover]="photo.cover">
+                    <img
+                      [src]="'media/products/' + photo.id + '.webp'"
+                      [width]="photo.width"
+                      [height]="photo.height"
+                      [alt]="label.alt"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  </div>
+                  <figcaption>{{ label.caption }}</figcaption>
+                </figure>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    </section>
     <a class="button button-primary protocol-cta" routerLink="/" fragment="consultation">{{ copy.protocolPage.action }}</a>
   </div>
 </main>

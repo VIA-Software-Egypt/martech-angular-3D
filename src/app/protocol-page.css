@@ -1,0 +1,94 @@
+.product-gallery {
+  margin-block: clamp(38px, 6vw, 76px) 8px;
+}
+
+.product-gallery h2 {
+  margin-block-end: clamp(16px, 2.5vw, 28px);
+  font-size: clamp(1.85rem, 3.5vw, 3rem);
+}
+
+.product-brands {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 29rem), 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+
+.product-brand {
+  min-width: 0;
+  padding: clamp(14px, 2.25vw, 27px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ivory);
+}
+
+.product-brand h3 {
+  margin-block-end: 16px;
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--line);
+  font-size: clamp(1.3rem, 2.3vw, 1.85rem);
+}
+
+.brand-products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.5vw, 18px);
+}
+
+.brand-products-wide {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.product-image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+  border: 1px solid var(--sand);
+  border-radius: 9px;
+  background: radial-gradient(ellipse at 50% 38%, var(--ivory), var(--beige) 85%);
+}
+
+.product-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: clamp(10px, 2vw, 26px);
+  object-fit: contain;
+}
+
+.product-image-cover img {
+  padding: 0;
+  object-fit: cover;
+}
+
+.product-photo figcaption {
+  margin-block-start: 8px;
+  color: var(--muted);
+  font-size: clamp(.875rem, 1.6vw, 1rem);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+@media (max-width: 560px) {
+  .brand-products-wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brand-products-wide .product-photo:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .brand-products-wide .product-photo:first-child .product-image {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-photo[data-scroll-reveal='revealed']:nth-child(2) { transition-delay: .07s; }
+  .product-photo[data-scroll-reveal='revealed']:nth-child(3) { transition-delay: .14s; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .product-image img { transition: transform .4s cubic-bezier(.22, 1, .36, 1); }
+  .product-photo:hover img { transform: scale(1.055); }
+}

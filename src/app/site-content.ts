@@ -142,7 +142,19 @@ const en = {
       inquiry: 'Enter your inquiry in 1,500 characters or fewer.',
     },
   },
-  protocolPage: { home: 'Home', eyebrow: 'Smart home systems', action: 'Discuss your project' },
+  protocolPage: {
+    home: 'Home', eyebrow: 'Smart home systems', action: 'Discuss your project',
+    gallery: 'Featured devices',
+    photos: {
+      'interra-touch-panel': { caption: 'Touch control panel', alt: 'Black wall panel with a grid of colorful controls' },
+      'interra-room-controller': { caption: 'Room controller', alt: 'Brushed gold controller with a color temperature display' },
+      'hdl-touch-panel': { caption: 'Touch control panel', alt: 'Horizontal black touchscreen beside a bronze-ringed dial' },
+      'hdl-curtain-keypad': { caption: 'Curtain keypad', alt: 'Black four-button keypad with controls for sheer and blackout curtains' },
+      'orvibo-mixpad-10': { caption: 'MixPad 10 control panel', alt: 'Wide black touchscreen with a brushed metal speaker grille' },
+      'orvibo-mixswitch': { caption: 'MixSwitch scene switch', alt: 'Four-part graphite switch mounted on a dark wall' },
+      'orvibo-v5-lock': { caption: 'V5 smart lock', alt: 'Front and back of a black door lock with an illuminated keypad' },
+    },
+  },
   protocols: {
     knx: {
       title: 'Integrated control from the design stage',
@@ -295,7 +307,19 @@ const ar: typeof en = {
       inquiry: 'اكتب تفاصيل الطلب في 1500 حرف أو أقل.',
     },
   },
-  protocolPage: { home: 'الصفحة الرئيسية', eyebrow: 'أنظمة المنزل الذكي', action: 'ناقش احتياجات مشروعك' },
+  protocolPage: {
+    home: 'الصفحة الرئيسية', eyebrow: 'أنظمة المنزل الذكي', action: 'ناقش احتياجات مشروعك',
+    gallery: 'أجهزة مختارة',
+    photos: {
+      'interra-touch-panel': { caption: 'لوحة تحكّم باللمس', alt: 'لوحة حائط سوداء بأزرار تحكّم ملوّنة على الشاشة' },
+      'interra-room-controller': { caption: 'وحدة تحكّم بالغرفة', alt: 'وحدة تحكّم بلمسة نهائية ذهبية وشاشة ملوّنة لدرجة الحرارة' },
+      'hdl-touch-panel': { caption: 'لوحة تحكّم باللمس', alt: 'شاشة لمس أفقية سوداء بجوار قرص تحكّم بإطار برونزي' },
+      'hdl-curtain-keypad': { caption: 'لوحة تحكّم بالستائر', alt: 'لوحة سوداء بأربعة أزرار للتحكّم في الستائر الشفافة والمعتمة' },
+      'orvibo-mixpad-10': { caption: 'لوحة تحكّم MixPad 10', alt: 'شاشة لمس سوداء عريضة بجوار شبكة سماعة معدنية' },
+      'orvibo-mixswitch': { caption: 'مفتاح مشاهد MixSwitch', alt: 'مفتاح رمادي داكن بأربعة أجزاء على حائط داكن' },
+      'orvibo-v5-lock': { caption: 'قفل ذكي V5', alt: 'الوجه الأمامي والخلفي لقفل باب أسود بلوحة أرقام مضيئة' },
+    },
+  },
   protocols: {
     knx: {
       title: 'تحكّم متكامل من مرحلة التصميم',
