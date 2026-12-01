@@ -4,16 +4,20 @@
   <section class="hero" id="intro" aria-labelledby="hero-title">
     <div class="container hero-layout">
       <div class="hero-stage">
-        <div class="hero-copy">
+        <div class="hero-copy motion-intro">
           <p class="eyebrow">{{ copy.hero.eyebrow }}</p>
-          <h1 id="hero-title">{{ copy.hero.title }}<br><em>{{ copy.hero.emphasis }}</em></h1>
+          <h1 id="hero-title" [attr.aria-label]="copy.hero.title + ' ' + copy.hero.emphasis">
+            <mt-motion-text [text]="copy.hero.title"/><br><em><mt-motion-text [text]="copy.hero.emphasis"/></em>
+          </h1>
         </div>
         <figure class="hero-art">
-          <img class="hero-model" src="media/smart-living-room-800.webp"
-            srcset="media/smart-living-room-480.webp 480w, media/smart-living-room-800.webp 800w, media/smart-living-room-1200.webp 1200w"
-            sizes="(max-width: 700px) calc(100vw - 3rem), (max-width: 820px) 34rem, (max-width: 1264px) 50vw, 39rem"
-            width="800" height="739" fetchpriority="high" decoding="async"
-            [alt]="copy.hero.imageAlt">
+          <div class="hero-model-stage">
+            <img class="hero-model" src="media/smart-living-room-800.webp"
+              srcset="media/smart-living-room-480.webp 480w, media/smart-living-room-800.webp 800w, media/smart-living-room-1200.webp 1200w"
+              sizes="(max-width: 700px) calc(100vw - 3rem), (max-width: 820px) 34rem, (max-width: 1264px) 50vw, 39rem"
+              width="800" height="739" fetchpriority="high" decoding="async"
+              [alt]="copy.hero.imageAlt">
+          </div>
         </figure>
       </div>
       <div class="hero-details">
@@ -27,13 +31,15 @@
   </section>
 
   <section class="tour" id="scenes" aria-labelledby="tour-title">
-    <div class="container tour-layout" data-scroll-reveal>
-      <header class="section-heading">
+    <div class="container tour-layout">
+      <header class="section-heading motion-copy" data-scroll-reveal>
         <p class="eyebrow">{{ copy.nav.scenes }}</p>
-        <h2 id="tour-title">{{ copy.tour.title }} <em>{{ copy.tour.emphasis }}</em></h2>
+        <h2 id="tour-title" [attr.aria-label]="copy.tour.title + ' ' + copy.tour.emphasis">
+          <mt-motion-text [text]="copy.tour.title"/>{{ ' ' }}<em><mt-motion-text [text]="copy.tour.emphasis"/></em>
+        </h2>
         <p class="lede">{{ copy.tour.description }}</p>
       </header>
-      <div class="tour-frame" [attr.data-scene]="sceneKey()">
+      <div class="tour-frame" data-scroll-reveal [attr.data-scene]="sceneKey()">
         <div class="scene-art" aria-hidden="true">
           @for (key of sceneKeys; track key; let i = $index) {
             <img [src]="'media/' + key + '.webp'" width="1080" height="710" loading="lazy"
@@ -73,14 +79,16 @@
   </section>
 
   <section class="engineering" id="engineering" aria-labelledby="engineering-title">
-    <div class="container engineering-layout" data-scroll-reveal>
-      <div class="engineering-copy">
+    <div class="container engineering-layout">
+      <div class="engineering-copy motion-copy" data-scroll-reveal>
         <p class="eyebrow">{{ copy.nav.engineering }}</p>
-        <h2 id="engineering-title">{{ copy.engineering.title }}<br><em>{{ copy.engineering.emphasis }}</em></h2>
+        <h2 id="engineering-title" [attr.aria-label]="copy.engineering.title + ' ' + copy.engineering.emphasis">
+          <mt-motion-text [text]="copy.engineering.title"/><br><em><mt-motion-text [text]="copy.engineering.emphasis"/></em>
+        </h2>
         <p class="lede">{{ copy.engineering.description }}</p>
       </div>
       <div class="engineering-visual">
-        <figure class="engineering-art">
+        <figure class="engineering-art" data-scroll-reveal>
           <img class="engineering-plan" src="media/engineering-plan.webp" width="1080" height="760" loading="lazy" decoding="async" alt="">
           <div class="engineering-model">
             <img class="structure-walls" src="media/engineering-walls.webp" width="1080" height="710" loading="lazy" decoding="async" alt="">
@@ -109,15 +117,17 @@
   </section>
 
   <section class="solutions section" id="solutions" aria-labelledby="solutions-title">
-    <div class="container" data-scroll-reveal>
-      <header class="section-heading">
+    <div class="container">
+      <header class="section-heading motion-copy" data-scroll-reveal>
         <p class="eyebrow">{{ copy.solutions.eyebrow }}</p>
-        <h2 id="solutions-title">{{ copy.solutions.title }} <em>{{ copy.solutions.emphasis }}</em></h2>
+        <h2 id="solutions-title" [attr.aria-label]="copy.solutions.title + ' ' + copy.solutions.emphasis">
+          <mt-motion-text [text]="copy.solutions.title"/>{{ ' ' }}<em><mt-motion-text [text]="copy.solutions.emphasis"/></em>
+        </h2>
         <p class="lede">{{ copy.solutions.description }}</p>
       </header>
       <div class="solutions-grid">
         @for (item of copy.solutions.cards; track item.icon) {
-          <article class="solution-card">
+          <article class="solution-card" data-scroll-reveal>
             <span class="icon-tile"><mt-icon [name]="item.icon"/></span>
             <h3>{{ item.title }}</h3>
             <p>{{ item.detail }}</p>
@@ -128,13 +138,13 @@
   </section>
 
   <section class="technology section" id="technology" aria-labelledby="technology-title">
-    <div class="container split" data-scroll-reveal>
-      <header class="section-heading">
+    <div class="container split">
+      <header class="section-heading motion-copy" data-scroll-reveal>
         <p class="eyebrow">{{ copy.brands.eyebrow }}</p>
-        <h2 id="technology-title">{{ copy.brands.title }}</h2>
+        <h2 id="technology-title" [attr.aria-label]="copy.brands.title"><mt-motion-text [text]="copy.brands.title"/></h2>
         <p class="lede">{{ copy.brands.description }}</p>
       </header>
-      <div class="brand-showcase">
+      <div class="brand-showcase" data-scroll-reveal>
         <figure>
           <ul class="brand-grid" role="list">
             @for (brand of deviceBrands; track brand) {
@@ -156,14 +166,14 @@
   </section>
 
   <section class="process section" id="process" aria-labelledby="process-title">
-    <div class="container" data-scroll-reveal>
-      <header class="section-heading">
+    <div class="container">
+      <header class="section-heading motion-copy" data-scroll-reveal>
         <p class="eyebrow">{{ copy.process.eyebrow }}</p>
-        <h2 id="process-title">{{ copy.process.title }}</h2>
+        <h2 id="process-title" [attr.aria-label]="copy.process.title"><mt-motion-text [text]="copy.process.title"/></h2>
       </header>
       <ol class="steps">
         @for (step of copy.process.steps; track $index; let index = $index) {
-          <li>
+          <li data-scroll-reveal>
             <span class="step-number" aria-hidden="true" dir="ltr">0{{ index + 1 }}</span>
             <h3>{{ step.title }}</h3>
             <p>{{ step.detail }}</p>
@@ -174,13 +184,13 @@
   </section>
 
   <section class="support" id="support" [attr.aria-label]="copy.support.label">
-    <div class="container support-grid" data-scroll-reveal>
-      <article class="support-card">
+    <div class="container support-grid">
+      <article class="support-card" data-scroll-reveal>
         <span class="icon-tile"><mt-icon name="shield"/></span>
         <h2>{{ copy.support.aftercare }}</h2>
         <p>{{ copy.support.aftercareDetail }}</p>
       </article>
-      <article class="support-card">
+      <article class="support-card" data-scroll-reveal>
         <span class="icon-tile"><mt-icon name="plan"/></span>
         <h2>{{ copy.support.partners }}</h2>
         <p>{{ copy.support.partnersDetail }}</p>
@@ -190,13 +200,15 @@
   </section>
 
   <section class="about section" id="about" aria-labelledby="about-title">
-    <div class="container split" data-scroll-reveal>
-      <header class="section-heading">
+    <div class="container split">
+      <header class="section-heading motion-copy" data-scroll-reveal>
         <p class="eyebrow">{{ copy.about.eyebrow }}</p>
-        <h2 id="about-title">{{ copy.about.title }} <em>{{ copy.about.emphasis }}</em></h2>
+        <h2 id="about-title" [attr.aria-label]="copy.about.title + ' ' + copy.about.emphasis">
+          <mt-motion-text [text]="copy.about.title"/>{{ ' ' }}<em><mt-motion-text [text]="copy.about.emphasis"/></em>
+        </h2>
         <p class="lede">{{ copy.about.description }}</p>
       </header>
-      <article class="quality-card">
+      <article class="quality-card" data-scroll-reveal>
         <span class="icon-tile"><mt-icon name="shield"/></span>
         <h3>{{ copy.about.standards }}</h3>
         <ul class="quality-list">
@@ -205,7 +217,7 @@
           }
         </ul>
       </article>
-      <section class="about-clients" aria-labelledby="about-clients-title">
+      <section class="about-clients" data-scroll-reveal aria-labelledby="about-clients-title">
         <h3 id="about-clients-title">{{ copy.about.clients.title }}</h3>
         <ul class="client-list" role="list">
           <li>
@@ -222,10 +234,12 @@
   </section>
 
   <section class="consultation section" id="consultation" #consultation tabindex="-1" aria-labelledby="contact-title">
-    <div class="container split" data-scroll-reveal>
-      <div class="section-copy">
+    <div class="container split">
+      <div class="section-copy motion-copy" data-scroll-reveal>
         <p class="eyebrow">{{ formCopy.eyebrow }}</p>
-        <h2 id="contact-title">{{ copy.requestConsultation }}<br><em>{{ formCopy.emphasis }}</em></h2>
+        <h2 id="contact-title" [attr.aria-label]="copy.requestConsultation + ' ' + formCopy.emphasis">
+          <mt-motion-text [text]="copy.requestConsultation"/><br><em><mt-motion-text [text]="formCopy.emphasis"/></em>
+        </h2>
         <p class="lede">{{ formCopy.description }}</p>
       </div>
       @if (sent()) {

@@ -17,7 +17,7 @@
       <button class="language-button" type="button" [attr.lang]="language.rtl() ? 'en' : 'ar'" dir="auto"
         (click)="language.setLanguage(language.rtl() ? 'en' : 'ar')">{{ language.rtl() ? 'English' : 'العربية' }}</button>
       <button class="menu-button" type="button" [attr.aria-label]="copy.openMenu" aria-controls="site-menu"
-        [attr.aria-expanded]="menuOpen()" (click)="openMenu()"><mt-icon name="menu"/></button>
+        [attr.aria-expanded]="menuOpen()" (click)="openMenu($event)"><mt-icon name="menu"/></button>
     </div>
   </div>
 </header>

@@ -35,8 +35,18 @@ export class SiteShell {
     });
   }
 
-  openMenu(): void {
-    this.menuDialog().nativeElement.showModal();
+  openMenu(event: MouseEvent): void {
+    const trigger = event.currentTarget as HTMLButtonElement;
+    const menu = this.menuDialog().nativeElement;
+    const { left, top, width, height } = trigger.getBoundingClientRect();
+    const centerX = left + width / 2;
+    const inlineEnd = this.language.rtl()
+      ? centerX
+      : trigger.ownerDocument.documentElement.clientWidth - centerX;
+
+    menu.style.setProperty('--menu-origin-inline', `${inlineEnd}px`);
+    menu.style.setProperty('--menu-origin-block', `${top + height / 2}px`);
+    menu.showModal();
     this.menuOpen.set(true);
   }
 

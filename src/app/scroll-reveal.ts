@@ -13,7 +13,7 @@ export function observeScrollReveals(): void {
         target.setAttribute('data-scroll-reveal', 'revealed');
         observer.unobserve(target);
       }
-    }, { rootMargin: '0px 0px -48px 0px' });
+    }, { rootMargin: '0px 0px -24px 0px' });
 
     for (const item of host.querySelectorAll('[data-scroll-reveal]')) {
       item.setAttribute('data-scroll-reveal', 'pending');
