@@ -5,7 +5,7 @@
     <a class="back-link" routerLink="/">{{ copy.protocolPage.home }}</a>
     <header class="protocol-heading">
       <p class="eyebrow">{{ copy.protocolPage.eyebrow }}</p>
-      <h1 id="protocol-name"><bdi>{{ copy.nav[protocolId] }}</bdi></h1>
+      <h1 id="protocol-name"><bdi>{{ protocolId === 'knx' ? copy.knxPage.heading : copy.nav[protocolId] }}</bdi></h1>
       <h2>{{ content.title }}</h2>
       <p class="lede">{{ content.detail }}</p>
     </header>
@@ -18,6 +18,17 @@
         </article>
       }
     </div>
+    @if (protocolId === 'knx') {
+      <section class="knx-partners" aria-labelledby="knx-partners-title">
+        <h2 id="knx-partners-title">{{ copy.knxPage.partners }}</h2>
+        <p>{{ copy.knxPage.partnerDetail }}</p>
+        <ul class="knx-partner-list" role="list">
+          @for (name of knxPartners; track name) {
+            <li><bdi>{{ name }}</bdi></li>
+          }
+        </ul>
+      </section>
+    }
     <section class="product-gallery" aria-labelledby="protocol-products">
       <h2 id="protocol-products">{{ copy.protocolPage.gallery }}</h2>
       <div class="product-brands">

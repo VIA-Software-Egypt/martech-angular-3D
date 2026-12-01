@@ -2,6 +2,46 @@
   margin-block: clamp(38px, 6vw, 76px) 8px;
 }
 
+.knx-partners {
+  margin-block-start: clamp(38px, 6vw, 76px);
+  padding-block-start: clamp(20px, 3vw, 32px);
+  border-block-start: 1px solid var(--line);
+}
+
+.knx-partners h2 {
+  font-size: clamp(1.85rem, 3.5vw, 3rem);
+}
+
+.knx-partners p {
+  margin-block-start: 8px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.knx-partner-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.knx-partner-list li {
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ivory);
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  font-weight: 800;
+}
+
+.knx-partners + .product-gallery {
+  margin-block-start: clamp(24px, 4vw, 42px);
+}
+
 .product-gallery h2 {
   margin-block-end: clamp(16px, 2.5vw, 28px);
   font-size: clamp(1.85rem, 3.5vw, 3rem);

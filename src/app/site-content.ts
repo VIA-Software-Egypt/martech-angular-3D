@@ -155,14 +155,19 @@ const en = {
       'orvibo-v5-lock': { caption: 'V5 smart lock', alt: 'Front and back of a black door lock with an illuminated keypad' },
     },
   },
+  knxPage: {
+    heading: 'KNX Smart Automation',
+    partners: 'KNX technology partners',
+    partnerDetail: 'We select compatible devices and control interfaces from these brands to suit each project.',
+  },
   protocols: {
     knx: {
-      title: 'Integrated control from the design stage',
-      detail: 'A wired KNX installation uses a dedicated cable to connect the building’s control devices. We review your plans early to map cable routes and locate switches, sensors, and controllers for lighting and curtains.',
+      title: 'One system for the whole building',
+      detail: 'MAR.tech designs KNX systems for homes, hotels, and commercial spaces. Lighting, climate, and curtains work together, so you can control the space from one system.',
       cards: [
-        { icon: 'plan', title: 'Wiring plan', detail: 'We coordinate control points and cable routes with your electrical and finishing teams before work begins.' },
-        { icon: 'light', title: 'Scene programming', detail: 'We can program compatible lighting, curtains, and climate controls to work together in the scenes you choose.' },
-        { icon: 'shield', title: 'Testing before handover', detail: 'We check every control point and test the scenes with you on site.' },
+        { icon: 'light', title: 'Intelligent lighting', detail: 'Dim the lights, save scenes, or let sensors adjust lighting based on room occupancy and available daylight.' },
+        { icon: 'climate', title: 'Guest room management (GRMS)', detail: 'Give guests unified control of lighting, climate, curtains, and room services, while helping hotels manage energy use.' },
+        { icon: 'knx', title: 'Why KNX?', detail: 'An open international standard lets compatible devices from different manufacturers work together. That gives you more choice when fitting out or expanding the system.' },
       ],
     },
     zigbee: {
@@ -320,14 +325,19 @@ const ar: typeof en = {
       'orvibo-v5-lock': { caption: 'قفل ذكي V5', alt: 'الوجه الأمامي والخلفي لقفل باب أسود بلوحة أرقام مضيئة' },
     },
   },
+  knxPage: {
+    heading: 'الأتمتة الذكية بنظام KNX',
+    partners: 'شركاؤنا في تقنيات KNX',
+    partnerDetail: 'بنختار الأجهزة وواجهات التحكّم المتوافقة من العلامات دي حسب احتياجات كل مشروع.',
+  },
   protocols: {
     knx: {
-      title: 'تحكّم متكامل من مرحلة التصميم',
-      detail: 'في تنفيذ KNX السلكي، بيربط كابل مخصّص أجهزة التحكّم في المبنى. بنراجع مخطّط المشروع من بدري عشان نحدد مسارات الكابلات ومواقع المفاتيح والحساسات ومشغّلات الإضاءة والستائر.',
+      title: 'نظام واحد للتحكّم في المبنى',
+      detail: 'في MAR.tech بنصمّم أنظمة KNX للبيوت والفنادق والمشروعات التجارية، ونربط الإضاءة والتكييف والستائر عشان تتحكّم في المكان من نظام واحد.',
       cards: [
-        { icon: 'plan', title: 'تخطيط التمديدات', detail: 'بننسّق توزيع نقاط التحكّم ومسارات الكابلات مع فرق الكهرباء والتشطيب قبل التنفيذ.' },
-        { icon: 'light', title: 'برمجة المشاهد', detail: 'نقدر نبرمج الإضاءة والستائر والتكييف المتوافق عشان يشتغلوا مع بعض في المشهد اللي تختاره.' },
-        { icon: 'shield', title: 'اختبار قبل التسليم', detail: 'بنراجع تشغيل كل نقطة تحكّم ونختبر المشاهد معك في الموقع.' },
+        { icon: 'light', title: 'إضاءة ذكية', detail: 'اضبط شدة الإضاءة واحفظ مشاهدك المفضّلة، أو خلّي الحساسات تضبط الإضاءة تلقائيًا حسب وجود أشخاص في الغرفة وضوء النهار.' },
+        { icon: 'climate', title: 'إدارة غرف النزلاء (GRMS)', detail: 'الضيف يقدر يتحكّم في الإضاءة والتكييف والستائر وخدمات الغرفة من مكان واحد، والفندق يقدر يدير استهلاك الطاقة في الغرف.' },
+        { icon: 'knx', title: 'ليه KNX؟', detail: 'معيار دولي مفتوح يسمح لأجهزة متوافقة من شركات مختلفة تشتغل مع بعض، ويديك مرونة في اختيار الأجهزة وتوسيع النظام مع الوقت.' },
       ],
     },
     zigbee: {

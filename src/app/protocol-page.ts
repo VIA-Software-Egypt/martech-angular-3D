@@ -7,7 +7,7 @@ import { SiteLanguage } from './site-language';
 const productBrands = {
   knx: [
     {
-      name: 'Interra',
+      name: 'INTERRA',
       photos: [
         { id: 'interra-touch-panel', width: 441, height: 800, cover: false },
         { id: 'interra-room-controller', width: 638, height: 695, cover: false },
@@ -45,6 +45,7 @@ export class ProtocolPage {
   readonly text = inject(SiteLanguage).text;
   readonly protocol = computed(() => this.text().protocols[this.protocolId]);
   readonly brands = productBrands[this.protocolId];
+  readonly knxPartners = [...productBrands.knx.map(brand => brand.name), 'Zennio', 'Ekinex'];
 
   constructor() {
     observeScrollReveals();
