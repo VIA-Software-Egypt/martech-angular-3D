@@ -19,7 +19,9 @@ import { Component, input } from '@angular/core';
         @case ('knx') { <path d="M5 7h14M5 17h14M12 7v10"/><circle cx="5" cy="7" r="1.8"/><circle cx="19" cy="7" r="1.8"/><circle cx="5" cy="17" r="1.8"/><circle cx="19" cy="17" r="1.8"/><circle cx="12" cy="12" r="1.8"/> }
         @case ('wireless') { <path d="M3.3 8.7a13.3 13.3 0 0 1 17.4 0M6.8 12a8 8 0 0 1 10.4 0m-7.4 3.2a3.4 3.4 0 0 1 4.4 0"/><circle cx="12" cy="19" r="1.27"/> }
         @case ('layers') { <path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5"/> }
+        @case ('link') { <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7m2.2 5.8a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/> }
         @case ('shield') { <path d="m12 3 7 3v5c0 4.6-2.9 7.9-7 10-4.1-2.1-7-5.4-7-10V6zM9 12l2 2 4-4"/> }
+        @case ('certificate') { <path d="M13 19H5V4h14v8M8 8h8m-8 4h4m2 6-1 3 3-1 3 1-1-3"/><circle cx="16" cy="16" r="2.5"/> }
         @case ('plan') { <path d="M4 5h16v14H4zm0 6h8V5m0 6v8m4-8h4m-4 0v4"/> }
         @case ('check') { <path d="m5 12 4.5 4.5L19 7"/><circle cx="19" cy="7" r="1.4"/> }
       }

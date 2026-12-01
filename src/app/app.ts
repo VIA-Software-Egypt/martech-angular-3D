@@ -39,6 +39,7 @@ export class App {
   private readonly tourAuto = signal(true);
 
   readonly text = this.language.text;
+  readonly deviceBrands = ['ORVIBO', 'INTERRA', 'HDL', 'Zennio', 'Ekinex'] as const;
   readonly sceneKeys = sceneKeys;
   readonly projectTypes = projectTypes;
   readonly projectStages = projectStages;

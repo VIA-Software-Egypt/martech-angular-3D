@@ -82,11 +82,13 @@ const en = {
     ],
   },
   brands: {
-    eyebrow: 'Control interfaces', title: 'Devices for your project',
-    description: 'Orvibo and Interra are examples of the control interfaces we feature. We work with any brand whose devices fit your system and project requirements.',
-    cards: [
-      { name: 'Orvibo', detail: 'Touchscreens for viewing scenes and managing devices around the home.' },
-      { name: 'Interra', detail: 'Control panels for lighting, curtains, and climate.' },
+    eyebrow: 'Brand choice', title: 'More room to choose',
+    description: 'We select compatible devices from a wide range of brands based on what your project needs.',
+    caption: 'We work with some of the most trusted brands worldwide.',
+    criteria: [
+      { icon: 'link', label: 'Compatibility' },
+      { icon: 'shield', label: 'Safety' },
+      { icon: 'certificate', label: 'Warranty' },
     ],
   },
   process: {
@@ -253,11 +255,13 @@ const ar: typeof en = {
     ],
   },
   brands: {
-    eyebrow: 'واجهات التحكّم', title: 'أجهزة تناسب مشروعك',
-    description: 'بنعرض Orvibo وInterra كأمثلة لواجهات التحكّم. بنشتغل مع أي علامة أجهزتها متوافقة مع النظام ومتطلبات مشروعك.',
-    cards: [
-      { name: 'Orvibo', detail: 'شاشات لعرض المشاهد والتحكّم في أجهزة البيت.' },
-      { name: 'Interra', detail: 'لوحات تحكّم للإضاءة والستائر والتكييف.' },
+    eyebrow: 'اختيار العلامات التجارية', title: 'اختيارات أوسع لمشروعك',
+    description: 'بنختار أجهزة متوافقة من مجموعة واسعة من العلامات التجارية حسب احتياجات مشروعك.',
+    caption: 'بنتعامل مع مجموعة من العلامات التجارية الأكثر ثقة عالميًا.',
+    criteria: [
+      { icon: 'link', label: 'التوافق' },
+      { icon: 'shield', label: 'السلامة' },
+      { icon: 'certificate', label: 'الضمان' },
     ],
   },
   process: {
