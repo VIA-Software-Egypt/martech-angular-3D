@@ -79,12 +79,24 @@
         <h2 id="engineering-title">{{ copy.engineering.title }}<br><em>{{ copy.engineering.emphasis }}</em></h2>
         <p class="lede">{{ copy.engineering.description }}</p>
       </div>
-      <figure class="engineering-art">
-        <img class="structure-walls" src="media/engineering-walls.webp" width="1080" height="710" loading="lazy" decoding="async" alt="">
-        <img class="structure-roof" src="media/engineering-roof.webp" width="1080" height="710" loading="lazy" decoding="async" alt="">
-        <img class="structure-wiring" src="media/engineering-wiring.webp" width="1080" height="710" loading="lazy" decoding="async" alt="">
-        <figcaption class="sr-only">{{ copy.engineering.caption }}</figcaption>
-      </figure>
+      <div class="engineering-visual">
+        <figure class="engineering-art">
+          <img class="engineering-plan" src="media/engineering-plan.webp" width="1080" height="760" loading="lazy" decoding="async" alt="">
+          <div class="engineering-model">
+            <img class="structure-walls" src="media/engineering-walls.webp" width="1080" height="710" loading="lazy" decoding="async" alt="">
+            <img class="structure-roof" src="media/engineering-roof.webp" width="1080" height="710" loading="lazy" decoding="async" alt="">
+          </div>
+          <figcaption class="sr-only">{{ copy.engineering.caption }}</figcaption>
+        </figure>
+        <div class="engineering-planning">
+          <span class="icon-tile"><mt-icon name="plan"/></span>
+          <div>
+            <h3>{{ copy.engineering.planning.title }}</h3>
+            <p>{{ copy.engineering.planning.detail }}</p>
+            <p class="planning-tagline">{{ copy.engineering.planning.tagline }}</p>
+          </div>
+        </div>
+      </div>
       <div class="engineering-actions">
         <ul class="layer-list" [attr.aria-label]="copy.engineering.layers">
           <li><mt-icon name="layers"/> {{ copy.engineering.floorPlan }}</li>

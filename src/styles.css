@@ -202,7 +202,7 @@ h1 em, h2 em { color: var(--bronze); font-style: normal; }
 .hero-stage, .hero-details { display: contents; }
 .hero-copy, .engineering-copy { grid-area: copy; align-self: end; }
 .hero-actions, .engineering-actions { grid-area: actions; align-self: start; }
-.hero-art, .engineering-art { grid-area: art; }
+.hero-art, .engineering-visual { grid-area: art; }
 .hero-description { grid-area: description; margin-top: 0; }
 .hero-services {
   display: inline-flex;
@@ -217,7 +217,7 @@ h1 em, h2 em { color: var(--bronze); font-style: normal; }
   text-decoration-color: var(--bronze);
 }
 .hero-services:hover { color: var(--bronze); }
-.engineering-art, .scene-art { position: relative; width: 100%; aspect-ratio: 1080 / 710; }
+.scene-art { position: relative; width: 100%; aspect-ratio: 1080 / 710; }
 .engineering-art img, .scene-art img {
   position: absolute;
   inset: 0;
@@ -350,18 +350,68 @@ h1 em, h2 em { color: var(--bronze); font-style: normal; }
   background: var(--beige);
   box-shadow: 0 10px 24px #493c2210;
 }
-.engineering-art { background: radial-gradient(ellipse, var(--ivory), transparent 72%); }
-.structure-walls { z-index: 2; }
-.structure-roof { z-index: 3; animation: roof-lift 8.8s ease-in-out infinite paused; }
-.structure-wiring { z-index: 1; animation: wiring-reveal 8.8s ease-in-out infinite paused; }
-[data-motion='on'] :is(.hero-model, .structure-roof, .structure-wiring) { animation-play-state: running; }
-@keyframes roof-lift {
-  0%, 100% { transform: translate3d(0, 3%, 0); }
-  43%, 61% { transform: translate3d(0, -5%, 0); }
+.engineering-visual { min-width: 0; }
+.engineering-art {
+  --assembly-cycle: 14s;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1080 / 760;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(90deg, #a895751f 1px, transparent 1px) center / 24px 24px,
+    linear-gradient(#a895751f 1px, transparent 1px) center / 24px 24px,
+    radial-gradient(ellipse at 50% 45%, var(--ivory), var(--sand));
 }
-@keyframes wiring-reveal {
-  0%, 100% { transform: translate3d(0, -3%, 0); opacity: .75; }
-  43%, 61% { transform: translate3d(0, 4%, 0); opacity: 1; }
+.engineering-art .engineering-plan { transform-origin: center; }
+.engineering-model {
+  position: absolute;
+  top: 15.79%;
+  inset-inline: 0;
+  aspect-ratio: 1080 / 710;
+  transform: translateY(-24%);
+}
+.engineering-model .structure-roof { transform: translateY(5%); }
+.engineering-planning {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  margin-block-start: 12px;
+  padding: clamp(14px, 2.1vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ivory);
+}
+.engineering-planning .icon-tile { width: 36px; height: 36px; }
+.engineering-planning .icon-tile mt-icon { width: 20px; height: 20px; }
+.engineering-planning h3 { font-size: 1.125rem; line-height: 1.45; }
+.engineering-planning p { margin-block-start: 5px; color: var(--muted); font-size: .9375rem; line-height: 1.65; }
+.engineering-planning .planning-tagline { color: var(--bronze); font-weight: 750; }
+[data-motion='on'] .hero-model { animation-play-state: running; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion='on'] .engineering-model {
+    animation: engineering-assembly var(--assembly-cycle) ease-in-out infinite;
+  }
+  [data-motion='on'] .engineering-plan {
+    animation: engineering-plan-settle var(--assembly-cycle) ease-in-out infinite;
+  }
+  .engineering-layout[data-scroll-reveal='pending'] :is(.engineering-model, .engineering-plan) {
+    animation-play-state: paused;
+  }
+}
+@keyframes engineering-assembly {
+  0%, 23%, 100% { transform: translateY(-24%); opacity: 0; }
+  36% { transform: translateY(-18%); opacity: 1; }
+  54%, 74% { transform: translateY(0); opacity: 1; }
+  88% { transform: translateY(-18%); opacity: 1; }
+  97% { transform: translateY(-24%); opacity: 0; }
+}
+@keyframes engineering-plan-settle {
+  0%, 23%, 100% { transform: translateY(-21%); }
+  54%, 74% { transform: translateY(0); }
+  97% { transform: translateY(-21%); }
 }
 .layer-list { list-style: none; padding: 0; margin: 0 0 18px; }
 .layer-list li {

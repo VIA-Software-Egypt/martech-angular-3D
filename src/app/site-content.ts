@@ -63,8 +63,13 @@ const en = {
   },
   engineering: {
     title: 'Design starts', emphasis: 'with the floor plan.',
-    description: 'We review your plans and cable routes with you and coordinate control points and equipment before installation.',
-    caption: '3D model showing the building layers and wiring network.',
+    description: 'See how a smart home comes together as the model settles onto a dimensioned plan with device locations and wiring routes.',
+    caption: 'An illustrative floor plan with dimensions and control points. A 3D model of the home descends onto the plan, then rises to reveal it again.',
+    planning: {
+      title: 'Smart Home Design & Planning',
+      detail: 'We draw up a plan for your project so you can see how the system fits your space and agree on device locations and control points before installation.',
+      tagline: 'Plan It Right. Build It Smart.',
+    },
     layers: 'Engineering design layers', floorPlan: 'Architectural plan',
     controlPoints: 'Devices and control points', network: 'Wiring network',
     action: 'Discuss your floor plan',
@@ -236,8 +241,13 @@ const ar: typeof en = {
   },
   engineering: {
     title: 'التصميم يبدأ', emphasis: 'من المخطّط.',
-    description: 'نراجع معك المخططات ومسارات التوصيلات، وننسّق نقاط التحكّم والتجهيزات قبل التركيب.',
-    caption: 'مجسّم يوضّح طبقات المبنى وشبكة التوصيلات.',
+    description: 'شوف إزاي البيت الذكي بيتكوّن لما المجسّم ينزل فوق مخطّط الأبعاد وأماكن الأجهزة ومسارات التوصيلات.',
+    caption: 'مخطّط توضيحي بالأبعاد ونقاط التحكّم. ينزل عليه مجسّم ثلاثي الأبعاد للبيت، ثم يرتفع ليظهر المخطّط مجددًا.',
+    planning: {
+      title: 'تصميم وتخطيط المنزل الذكي',
+      detail: 'بنجهّز مخطّط مخصّص لمشروعك عشان تشوف توزيع النظام في بيتك، وتتفق معانا على أماكن الأجهزة ونقاط التحكّم قبل التنفيذ.',
+      tagline: 'خطّط صح. نفّذ بذكاء.',
+    },
     layers: 'طبقات التصميم الهندسي', floorPlan: 'المخطّط المعماري',
     controlPoints: 'الأجهزة ونقاط التحكّم', network: 'شبكة الربط',
     action: 'ناقش مخطّط مشروعك',
