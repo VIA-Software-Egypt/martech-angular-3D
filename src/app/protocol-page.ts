@@ -23,7 +23,7 @@ const productBrands = {
   ],
   zigbee: [
     {
-      name: 'Orvibo',
+      name: 'ORVIBO',
       photos: [
         { id: 'orvibo-mixpad-10', width: 800, height: 461, cover: false },
         { id: 'orvibo-mixswitch', width: 800, height: 600, cover: true },

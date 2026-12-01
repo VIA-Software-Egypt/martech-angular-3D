@@ -156,12 +156,12 @@ const en = {
     },
   },
   knxPage: {
-    heading: 'KNX Smart Automation',
     partners: 'KNX technology partners',
     partnerDetail: 'We select compatible devices and control interfaces from these brands to suit each project.',
   },
   protocols: {
     knx: {
+      heading: 'KNX Smart Automation',
       title: 'One system for the whole building',
       detail: 'MAR.tech designs KNX systems for homes, hotels, and commercial spaces. Lighting, climate, and curtains work together, so you can control the space from one system.',
       cards: [
@@ -171,12 +171,13 @@ const en = {
       ],
     },
     zigbee: {
-      title: 'Wireless control for compatible devices',
-      detail: 'Zigbee connects compatible lights, sensors, and switches on a wireless network set up by a controller. It can suit finished homes once we’ve assessed coverage and the equipment already in place.',
+      heading: 'Zigbee Smart Automation',
+      title: 'Wireless control that fits your home',
+      detail: 'MAR.tech selects Zigbee devices from international brands such as ORVIBO for homes in Egypt. We look for solid build quality, modern finishes, and reliable everyday control.',
       cards: [
-        { icon: 'wireless', title: 'Coverage in every room', detail: 'We place the controller and devices that extend coverage based on the layout of your rooms.' },
-        { icon: 'layers', title: 'Device compatibility', detail: 'We check which device features work with the controller before choosing equipment.' },
-        { icon: 'shield', title: 'On-site testing', detail: 'We test how devices and sensors respond in their installed locations before handover.' },
+        { icon: 'plan', title: 'Design and finishes', detail: 'Choose smart switches and control panels with finishes that complement your interiors.' },
+        { icon: 'wireless', title: 'Connected home controls', detail: 'Bring compatible lighting, curtains, and climate controls together on one wireless system, with scenes for your daily routine.' },
+        { icon: 'shield', title: 'Value within your budget', detail: 'We compare build quality, features, and compatibility to recommend devices that fit your needs and budget.' },
       ],
     },
   },
@@ -326,12 +327,12 @@ const ar: typeof en = {
     },
   },
   knxPage: {
-    heading: 'الأتمتة الذكية بنظام KNX',
     partners: 'شركاؤنا في تقنيات KNX',
     partnerDetail: 'بنختار الأجهزة وواجهات التحكّم المتوافقة من العلامات دي حسب احتياجات كل مشروع.',
   },
   protocols: {
     knx: {
+      heading: 'الأتمتة الذكية بنظام KNX',
       title: 'نظام واحد للتحكّم في المبنى',
       detail: 'في MAR.tech بنصمّم أنظمة KNX للبيوت والفنادق والمشروعات التجارية، ونربط الإضاءة والتكييف والستائر عشان تتحكّم في المكان من نظام واحد.',
       cards: [
@@ -341,12 +342,13 @@ const ar: typeof en = {
       ],
     },
     zigbee: {
-      title: 'تحكّم لاسلكي للأجهزة المتوافقة',
-      detail: 'بيربط Zigbee الإضاءة والحساسات والمفاتيح المتوافقة لاسلكيًا من خلال شبكة تبدأ من وحدة تحكّم. ممكن يناسب البيوت المتشطبة بعد مراجعة التغطية والتجهيزات الموجودة.',
+      heading: 'الأتمتة الذكية بنظام Zigbee',
+      title: 'تحكّم لاسلكي يناسب بيتك',
+      detail: 'في MAR.tech بنختار للبيوت في مصر أجهزة Zigbee من علامات عالمية زي ORVIBO، وبنركّز على جودة التصنيع والتشطيب العصري والاعتمادية في الاستخدام اليومي.',
       cards: [
-        { icon: 'wireless', title: 'التغطية في كل غرفة', detail: 'بنحدّد مكان وحدة التحكّم والأجهزة اللي بتساعد في توسيع تغطية الشبكة حسب توزيع الغرف.' },
-        { icon: 'layers', title: 'توافق الأجهزة', detail: 'بنراجع توافق كل جهاز ووظائفه مع وحدة التحكّم قبل اختياره.' },
-        { icon: 'shield', title: 'اختبار في الموقع', detail: 'بنختبر استجابة الأجهزة والحساسات في أماكن تركيبها قبل التسليم.' },
+        { icon: 'plan', title: 'تصميم وتشطيب', detail: 'اختار مفاتيح ولوحات تحكّم ذكية بتشطيبات تناسب خامات وألوان الديكور.' },
+        { icon: 'wireless', title: 'أجهزة تشتغل مع بعض', detail: 'اربط الإضاءة والستائر والتكييف المتوافقين في نظام لاسلكي واحد، واضبط مشاهد تناسب روتين يومك.' },
+        { icon: 'shield', title: 'قيمة تناسب ميزانيتك', detail: 'بنقارن جودة التصنيع والوظائف وتوافق الأجهزة عشان نرشّح لك التجهيزات اللي تناسب احتياجك وميزانيتك.' },
       ],
     },
   },
