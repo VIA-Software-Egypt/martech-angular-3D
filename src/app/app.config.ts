@@ -8,8 +8,8 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter([
       { path: '', component: App, pathMatch: 'full' },
-      { path: 'knx', component: ProtocolPage, data: { protocol: 'knx' }, title: 'KNX | MAR.tech' },
-      { path: 'zigbee', component: ProtocolPage, data: { protocol: 'zigbee' }, title: 'Zigbee | MAR.tech' },
+      { path: 'knx', component: ProtocolPage, data: { protocol: 'knx' } },
+      { path: 'zigbee', component: ProtocolPage, data: { protocol: 'zigbee' } },
       { path: '**', redirectTo: '' },
     ], withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' })),
   ],

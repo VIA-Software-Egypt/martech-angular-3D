@@ -547,6 +547,47 @@ h1 em, h2 em { color: var(--bronze); font-style: normal; }
 .quality-list { display: grid; gap: 10px; list-style: none; margin: 16px 0 0; padding: 0; }
 .quality-list li { display: flex; gap: 8px; align-items: start; line-height: 1.65; }
 .quality-list mt-icon { width: 20px; height: 20px; margin-top: 3px; color: var(--bronze); }
+.about-clients {
+  grid-column: 1 / -1;
+  padding-block-start: clamp(18px, 3vw, 30px);
+  border-block-start: 1px solid var(--line);
+}
+.about-clients h3 { margin-block-end: 12px; font-size: 1.25rem; }
+.client-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(9px, 2vw, 16px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.client-list li {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: clamp(12px, 2.4vw, 23px) 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  text-align: center;
+  font-size: clamp(.875rem, 1.5vw, 1rem);
+  font-weight: 750;
+  line-height: 1.5;
+}
+.client-mark {
+  display: block;
+  width: clamp(88px, 15vw, 120px);
+  aspect-ratio: 1.65;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  mix-blend-mode: multiply;
+}
+.client-mark-gulf { background-image: url('./assets/clients/arab-gulf.webp'); }
+.client-mark-rowad { background-image: url('./assets/clients/al-rowad.webp'); }
+.about > .split { row-gap: clamp(24px, 4vw, 44px); }
 
 .protocol { min-height: calc(100svh - var(--header) - 88px); }
 .protocol-heading { margin-top: 26px; padding: clamp(22px, 5vw, 58px); background: var(--beige); border: 1px solid var(--line); border-radius: var(--radius); }

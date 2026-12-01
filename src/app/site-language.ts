@@ -40,6 +40,5 @@ export class SiteLanguage {
     const root = this.document.documentElement;
     root.lang = this.code();
     root.dir = this.rtl() ? 'rtl' : 'ltr';
-    this.document.querySelector('meta[name="description"]')?.setAttribute('content', this.text().description);
   }
 }

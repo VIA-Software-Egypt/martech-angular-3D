@@ -67,7 +67,7 @@ const en = {
     caption: 'An illustrative floor plan with dimensions and control points. A 3D model of the home descends onto the plan, then rises to reveal it again.',
     planning: {
       title: 'Smart Home Design & Planning',
-      detail: 'We draw up a plan for your project so you can see how the system fits your space and agree on device locations and control points before installation.',
+      detail: 'We draw up a custom plan for your project so you can see how the system fits your space and agree on device locations and control points before installation.',
       tagline: 'Plan It Right. Build It Smart.',
     },
     layers: 'Engineering design layers', floorPlan: 'Architectural plan',
@@ -121,6 +121,11 @@ const en = {
       'We test the devices and scenes together before handover.',
       'We show you how the system works and support you after handover.',
     ],
+    clients: {
+      title: 'Our Clients',
+      arabGulf: 'Arab Gulf for Construction',
+      alRowad: 'Pioneers Co.',
+    },
   },
   consultation: {
     eyebrow: 'Get in touch', emphasis: 'for your project.',
@@ -249,7 +254,7 @@ const ar: typeof en = {
       tagline: 'خطّط صح. نفّذ بذكاء.',
     },
     layers: 'طبقات التصميم الهندسي', floorPlan: 'المخطّط المعماري',
-    controlPoints: 'الأجهزة ونقاط التحكّم', network: 'شبكة الربط',
+    controlPoints: 'الأجهزة ونقاط التحكّم', network: 'شبكة التوصيلات',
     action: 'ناقش مخطّط مشروعك',
   },
   solutions: {
@@ -299,6 +304,11 @@ const ar: typeof en = {
       'بنختبر الأجهزة والمشاهد مع بعض قبل التسليم.',
       'بنراجع التشغيل معك وبندعمك بعد التسليم.',
     ],
+    clients: {
+      title: 'عملائنا',
+      arabGulf: 'الخليج العربي للمقاولات',
+      alRowad: 'شركة الرواد',
+    },
   },
   consultation: {
     eyebrow: 'التواصل', emphasis: 'لمشروعك.',
