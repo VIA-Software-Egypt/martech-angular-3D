@@ -19,7 +19,16 @@ export const sitePages: readonly SitePage[] = languages.flatMap(language =>
   pageIds.map(id => ({ id, language, path: pagePath(id, language) })),
 );
 
-export const defaultSiteOrigin = 'https://martecheg.com';
+export const defaultSiteOrigin = 'https://www.martecheg.com';
+
+export function resolveSiteOrigin(configuredOrigin = defaultSiteOrigin): string {
+  const url = new URL(configuredOrigin || defaultSiteOrigin);
+  if (url.protocol !== 'https:' || url.pathname !== '/' || url.search || url.hash || url.username || url.password) {
+    throw new Error('MARTECH_SITE_URL must be an HTTPS origin, such as https://www.example.com.');
+  }
+
+  return url.origin === 'https://martecheg.com' ? defaultSiteOrigin : url.origin;
+}
 
 declare const MARTECH_SITE_ORIGIN: string;
 export const siteOrigin = typeof MARTECH_SITE_ORIGIN === 'string'

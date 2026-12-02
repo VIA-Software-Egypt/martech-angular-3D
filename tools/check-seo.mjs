@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { after, before, test } from 'node:test';
 import { createMartechServer } from '../server/server.mjs';
-import { defaultSiteOrigin, pagePath, sitePages } from '../src/app/site-pages.ts';
+import { pagePath, resolveSiteOrigin, sitePages } from '../src/app/site-pages.ts';
 
-const canonicalOrigin = new URL(process.env.MARTECH_SITE_URL || defaultSiteOrigin).origin;
+const canonicalOrigin = resolveSiteOrigin(process.env.MARTECH_SITE_URL);
 const server = createMartechServer();
 let origin;
 
@@ -25,6 +25,12 @@ const headings = {
   en: { home: /Your home,/, knx: /KNX Smart Automation/, zigbee: /Zigbee Smart Automation/ },
   ar: { home: /كل تفاصيل بيتك/, knx: /الأتمتة الذكية بنظام KNX/, zigbee: /الأتمتة الذكية بنظام Zigbee/ },
 };
+
+test('The default and legacy production origins resolve to the final WWW host', () => {
+  assert.equal(resolveSiteOrigin(), 'https://www.martecheg.com');
+  assert.equal(resolveSiteOrigin('https://martecheg.com/'), 'https://www.martecheg.com');
+  assert.equal(resolveSiteOrigin('https://staging.example.com/'), 'https://staging.example.com');
+});
 
 test('All six URLs expose localized content, routing, and SERP metadata in raw HTML', async () => {
   const titles = new Set();
