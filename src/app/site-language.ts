@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, afterRenderEffect, computed, inject, signal } from '@angular/core';
 import { translations } from './site-content';
 
 type Language = keyof typeof translations;
@@ -16,11 +16,12 @@ export class SiteLanguage {
 
   constructor() {
     this.updateDocument();
+    // Update direction with the translated DOM so the previous text never uses the new direction.
+    afterRenderEffect({ write: () => this.updateDocument() });
   }
 
   setLanguage(language: Language): void {
     this.selected.set(language);
-    this.updateDocument();
     try {
       this.document.defaultView?.localStorage.setItem(storageKey, language);
     } catch {

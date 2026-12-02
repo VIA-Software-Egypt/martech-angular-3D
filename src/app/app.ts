@@ -6,7 +6,6 @@ import {
 import {
   AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, Validators,
 } from '@angular/forms';
-import { MotionText } from './motion-text';
 import { observeScrollReveals } from './scroll-reveal';
 import { projectStages, projectTypes, sceneKeys } from './site-content';
 import { SiteIcon } from './site-icon';
@@ -26,7 +25,7 @@ function trimmedRequired(control: AbstractControl<string>) {
 
 @Component({
   selector: 'mt-home',
-  imports: [ReactiveFormsModule, SiteIcon, MotionText],
+  imports: [ReactiveFormsModule, SiteIcon],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

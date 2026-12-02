@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { MotionText } from './motion-text';
 import { observeScrollReveals } from './scroll-reveal';
 import { SiteIcon } from './site-icon';
 import { SiteLanguage } from './site-language';
@@ -36,7 +35,7 @@ const productBrands = {
 
 @Component({
   selector: 'mt-protocol-page',
-  imports: [RouterLink, SiteIcon, MotionText],
+  imports: [RouterLink, SiteIcon],
   templateUrl: './protocol-page.html',
   styleUrl: './protocol-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

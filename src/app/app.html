@@ -6,9 +6,7 @@
       <div class="hero-stage">
         <div class="hero-copy motion-intro">
           <p class="eyebrow">{{ copy.hero.eyebrow }}</p>
-          <h1 id="hero-title" [attr.aria-label]="copy.hero.title + ' ' + copy.hero.emphasis">
-            <mt-motion-text [text]="copy.hero.title"/><br><em><mt-motion-text [text]="copy.hero.emphasis"/></em>
-          </h1>
+          <h1 id="hero-title">{{ copy.hero.title }}<br><em>{{ copy.hero.emphasis }}</em></h1>
         </div>
         <figure class="hero-art">
           <div class="hero-model-stage">
@@ -34,9 +32,7 @@
     <div class="container tour-layout">
       <header class="section-heading motion-copy" data-scroll-reveal>
         <p class="eyebrow">{{ copy.nav.scenes }}</p>
-        <h2 id="tour-title" [attr.aria-label]="copy.tour.title + ' ' + copy.tour.emphasis">
-          <mt-motion-text [text]="copy.tour.title"/>{{ ' ' }}<em><mt-motion-text [text]="copy.tour.emphasis"/></em>
-        </h2>
+        <h2 id="tour-title">{{ copy.tour.title }} <em>{{ copy.tour.emphasis }}</em></h2>
         <p class="lede">{{ copy.tour.description }}</p>
       </header>
       <div class="tour-frame" data-scroll-reveal [attr.data-scene]="sceneKey()">
@@ -82,9 +78,7 @@
     <div class="container engineering-layout">
       <div class="engineering-copy motion-copy" data-scroll-reveal>
         <p class="eyebrow">{{ copy.nav.engineering }}</p>
-        <h2 id="engineering-title" [attr.aria-label]="copy.engineering.title + ' ' + copy.engineering.emphasis">
-          <mt-motion-text [text]="copy.engineering.title"/><br><em><mt-motion-text [text]="copy.engineering.emphasis"/></em>
-        </h2>
+        <h2 id="engineering-title">{{ copy.engineering.title }}<br><em>{{ copy.engineering.emphasis }}</em></h2>
         <p class="lede">{{ copy.engineering.description }}</p>
       </div>
       <div class="engineering-visual">
@@ -120,9 +114,7 @@
     <div class="container">
       <header class="section-heading motion-copy" data-scroll-reveal>
         <p class="eyebrow">{{ copy.solutions.eyebrow }}</p>
-        <h2 id="solutions-title" [attr.aria-label]="copy.solutions.title + ' ' + copy.solutions.emphasis">
-          <mt-motion-text [text]="copy.solutions.title"/>{{ ' ' }}<em><mt-motion-text [text]="copy.solutions.emphasis"/></em>
-        </h2>
+        <h2 id="solutions-title">{{ copy.solutions.title }} <em>{{ copy.solutions.emphasis }}</em></h2>
         <p class="lede">{{ copy.solutions.description }}</p>
       </header>
       <div class="solutions-grid">
@@ -141,7 +133,7 @@
     <div class="container split">
       <header class="section-heading motion-copy" data-scroll-reveal>
         <p class="eyebrow">{{ copy.brands.eyebrow }}</p>
-        <h2 id="technology-title" [attr.aria-label]="copy.brands.title"><mt-motion-text [text]="copy.brands.title"/></h2>
+        <h2 id="technology-title">{{ copy.brands.title }}</h2>
         <p class="lede">{{ copy.brands.description }}</p>
       </header>
       <div class="brand-showcase" data-scroll-reveal>
@@ -169,7 +161,7 @@
     <div class="container">
       <header class="section-heading motion-copy" data-scroll-reveal>
         <p class="eyebrow">{{ copy.process.eyebrow }}</p>
-        <h2 id="process-title" [attr.aria-label]="copy.process.title"><mt-motion-text [text]="copy.process.title"/></h2>
+        <h2 id="process-title">{{ copy.process.title }}</h2>
       </header>
       <ol class="steps">
         @for (step of copy.process.steps; track $index; let index = $index) {
@@ -203,9 +195,7 @@
     <div class="container split">
       <header class="section-heading motion-copy" data-scroll-reveal>
         <p class="eyebrow">{{ copy.about.eyebrow }}</p>
-        <h2 id="about-title" [attr.aria-label]="copy.about.title + ' ' + copy.about.emphasis">
-          <mt-motion-text [text]="copy.about.title"/>{{ ' ' }}<em><mt-motion-text [text]="copy.about.emphasis"/></em>
-        </h2>
+        <h2 id="about-title">{{ copy.about.title }} <em>{{ copy.about.emphasis }}</em></h2>
         <p class="lede">{{ copy.about.description }}</p>
       </header>
       <article class="quality-card" data-scroll-reveal>
@@ -237,9 +227,7 @@
     <div class="container split">
       <div class="section-copy motion-copy" data-scroll-reveal>
         <p class="eyebrow">{{ formCopy.eyebrow }}</p>
-        <h2 id="contact-title" [attr.aria-label]="copy.requestConsultation + ' ' + formCopy.emphasis">
-          <mt-motion-text [text]="copy.requestConsultation"/><br><em><mt-motion-text [text]="formCopy.emphasis"/></em>
-        </h2>
+        <h2 id="contact-title">{{ copy.requestConsultation }}<br><em>{{ formCopy.emphasis }}</em></h2>
         <p class="lede">{{ formCopy.description }}</p>
       </div>
       @if (sent()) {

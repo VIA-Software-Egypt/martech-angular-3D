@@ -727,9 +727,6 @@ h1 em, h2 em { color: var(--bronze); font-style: normal; }
 @keyframes entry-reveal {
   from { opacity: 0; transform: translateY(24px); }
 }
-@keyframes heading-enter {
-  from { opacity: 0; transform: translateY(54%); }
-}
 @keyframes object-enter {
   from {
     opacity: 0;
@@ -754,13 +751,10 @@ h1 em, h2 em { color: var(--bronze); font-style: normal; }
   }
   .site-menu[open]::backdrop { animation: backdrop-enter .22s ease-out both; }
 
-  .motion-word, .motion-part { display: inline-block; }
-  :is(.motion-intro, .motion-copy) em { --text-start: .24s; }
-  .motion-intro .motion-part, .motion-copy[data-scroll-reveal='revealed'] .motion-part {
-    animation: heading-enter .72s var(--motion-ease) backwards;
-    animation-delay: calc(var(--text-start, 75ms) + var(--text-delay, 0ms));
+  .motion-intro > h1, .motion-copy[data-scroll-reveal='revealed'] > h2 {
+    animation: entry-reveal .72s var(--motion-ease) 75ms backwards;
   }
-  .motion-copy[data-scroll-reveal='pending'] :is(.eyebrow, .motion-part, .lede) { opacity: 0; }
+  .motion-copy[data-scroll-reveal='pending'] > :is(.eyebrow, h2, .lede) { opacity: 0; }
   .motion-copy[data-scroll-reveal='revealed'] > .eyebrow,
   .motion-intro > .eyebrow, .hero-description, .hero-actions,
   .protocol-heading > :where(h2, .lede) {
