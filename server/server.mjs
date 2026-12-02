@@ -1,18 +1,17 @@
 import { createReadStream } from 'node:fs';
 import { appendFile, mkdir, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { randomUUID } from 'node:crypto';
 import { dirname, extname, resolve, sep } from 'node:path';
 import { pipeline } from 'node:stream';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createGzip } from 'node:zlib';
 import { sitePages } from '../src/app/site-pages.ts';
-import { validateConsultation } from './consultations.mjs';
+import { createConsultationHandler, json } from './consultation-handler.mjs';
+import { sendConsultationEmail } from './emailjs.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const browser = resolve(root, 'dist', 'martech-angular', 'browser');
 const defaultRequestFile = resolve(root, 'data', 'consultations.jsonl');
-const maxBody = 16_384;
 const pagePaths = new Set(sitePages.map(page => page.path));
 const compressible = new Set(['.html', '.css', '.js', '.txt', '.xml']);
 const types = {
@@ -21,51 +20,6 @@ const types = {
   '.ico': 'image/x-icon', '.jpg': 'image/jpeg', '.txt': 'text/plain; charset=utf-8',
   '.woff2': 'font/woff2', '.xml': 'application/xml; charset=utf-8',
 };
-
-function json(response, status, value) {
-  response.writeHead(status, {
-    'Content-Type': 'application/json; charset=utf-8',
-    'Cache-Control': 'no-store',
-    'X-Content-Type-Options': 'nosniff',
-  });
-  response.end(JSON.stringify(value));
-}
-
-async function recordConsultation(request, response, requestFile) {
-  if (request.method !== 'POST') {
-    response.setHeader('Allow', 'POST');
-    return json(response, 405, { ok: false });
-  }
-  if (request.headers['content-type']?.split(';')[0].trim() !== 'application/json') {
-    return json(response, 415, { ok: false });
-  }
-
-  let size = 0;
-  const chunks = [];
-  for await (const chunk of request.iterator({ destroyOnReturn: false })) {
-    size += chunk.length;
-    if (size > maxBody) {
-      request.resume();
-      return json(response, 413, { ok: false });
-    }
-    chunks.push(chunk);
-  }
-  let values;
-  try {
-    values = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-  } catch {
-    return json(response, 400, { ok: false });
-  }
-
-  const { data, errors } = validateConsultation(values);
-  if (Object.keys(errors).length) return json(response, 422, { ok: false, errors });
-
-  const id = randomUUID();
-  const entry = { id, receivedAt: new Date().toISOString(), ...data };
-  await mkdir(dirname(requestFile), { recursive: true, mode: 0o700 });
-  await appendFile(requestFile, JSON.stringify(entry) + '\n', { encoding: 'utf8', mode: 0o600, flush: true });
-  return json(response, 201, { ok: true, id });
-}
 
 async function serveStatic(request, response, path, search) {
   if (!['GET', 'HEAD'].includes(request.method)) return json(response, 405, { ok: false });
@@ -112,7 +66,12 @@ function acceptsGzip(header = '') {
   return option !== undefined && Number(option[1]?.replace(/^q\s*=\s*/, '') ?? 1) > 0;
 }
 
-export function createMartechServer({ requestFile = defaultRequestFile, apiOnly = false } = {}) {
+export function createMartechServer({ requestFile = defaultRequestFile, apiOnly = false, deliver } = {}) {
+  const consultation = createConsultationHandler(deliver ?? (async entry => {
+    await mkdir(dirname(requestFile), { recursive: true, mode: 0o700 });
+    await appendFile(requestFile, JSON.stringify(entry) + '\n', { encoding: 'utf8', mode: 0o600, flush: true });
+  }));
+
   return createServer(async (request, response) => {
     try {
       let path, search;
@@ -123,7 +82,7 @@ export function createMartechServer({ requestFile = defaultRequestFile, apiOnly 
       } catch {
         return json(response, 400, { ok: false });
       }
-      if (path === '/api/consultations') return await recordConsultation(request, response, requestFile);
+      if (path === '/api/consultations') return await consultation(request, response);
       if (apiOnly) return json(response, 404, { ok: false });
       await serveStatic(request, response, path, search);
     } catch (error) {
@@ -136,10 +95,9 @@ export function createMartechServer({ requestFile = defaultRequestFile, apiOnly 
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const apiOnly = process.argv.includes('--api-only');
-  const requestFile = process.env.MARTECH_REQUEST_FILE ? resolve(process.env.MARTECH_REQUEST_FILE) : defaultRequestFile;
   const port = Number(process.env.PORT || 4300);
   const host = process.env.MARTECH_HOST || '127.0.0.1';
-  const server = createMartechServer({ requestFile, apiOnly });
+  const server = createMartechServer({ apiOnly, deliver: sendConsultationEmail });
   server.listen(port, host, () => {
     console.log(`MAR.tech ${apiOnly ? 'API' : 'preview'}: http://${host}:${port}`);
   });

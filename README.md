@@ -25,9 +25,11 @@ The site identifies MAR.tech as the provider of smart home services in Egypt. A 
 
 ## Consultations
 
-`POST /api/consultations` validates the form and appends each successful request to `data/consultations.jsonl`. The Node server needs persistent writable storage in production. Set `MARTECH_REQUEST_FILE` to an absolute path when that storage lives outside the project. The API must be served at the same origin as the Angular frontend.
+`POST /api/consultations` validates the form and sends it through EmailJS. The connection settings are in `server/emailjs.mjs`. Vercel serves the function from `api/consultations.js` on the same origin as the site.
 
-The form confirms successful storage. Email notifications require a separate integration.
+Set the recipient in the EmailJS template and enable API requests for non-browser applications and private-key authorization under **Account → Security**. The template receives `name`, `phone`, `projectType`, `projectStage`, `location`, and `inquiry`.
+
+`npm run api` and `npm run preview` use the same EmailJS sender locally.
 
 ## Artwork
 
