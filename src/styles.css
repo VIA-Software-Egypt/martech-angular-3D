@@ -94,6 +94,9 @@ section[id], main[id] { scroll-margin-top: var(--header); }
 }
 .header-cta:hover { background: var(--beige); color: var(--ink); }
 .language-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
   min-height: 44px;
   padding-inline: 10px;

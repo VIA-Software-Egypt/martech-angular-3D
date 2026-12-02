@@ -51,3 +51,11 @@ with TemporaryDirectory(dir=root / 'tools') as scratch:
         pavilion.render('wire')
         save_scene(pavilion.OUT / 'wire.webp', f'engineering-{label}', (0, 12, 1320, 954))
 
+for name in ('day', 'night', 'away', 'engineering-plan', 'engineering-walls', 'engineering-roof', 'smart-living-room'):
+    source = 'smart-living-room-1200' if name == 'smart-living-room' else name
+    with Image.open(output / f'{source}.webp') as image:
+        mobile_size = (640, round(image.height * 640 / image.width))
+        image.resize(mobile_size, Image.Resampling.LANCZOS).save(
+            output / f'{name}-640.webp', quality=81, method=6
+        )
+

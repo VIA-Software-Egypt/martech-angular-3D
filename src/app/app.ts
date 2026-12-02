@@ -6,6 +6,7 @@ import {
 import {
   AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, Validators,
 } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { observeScrollReveals } from './scroll-reveal';
 import { projectStages, projectTypes, sceneKeys } from './site-content';
 import { SiteIcon } from './site-icon';
@@ -25,7 +26,7 @@ function trimmedRequired(control: AbstractControl<string>) {
 
 @Component({
   selector: 'mt-home',
-  imports: [ReactiveFormsModule, SiteIcon],
+  imports: [ReactiveFormsModule, RouterLink, SiteIcon],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -33,12 +34,13 @@ export class App {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   private readonly formBuilder = inject(NonNullableFormBuilder);
-  private readonly language = inject(SiteLanguage);
+  readonly language = inject(SiteLanguage);
   private readonly consultation = viewChild.required<ElementRef<HTMLElement>>('consultation');
   private readonly pageHidden = signal(false);
   private readonly tourAuto = signal(true);
 
   readonly text = this.language.text;
+  readonly engineeringImageSizes = '(max-width: 390px) calc(100vw - 78px), (max-width: 700px) calc(90vw - 42px), (max-width: 1264px) 44vw, 38rem';
   readonly deviceBrands = ['ORVIBO', 'INTERRA', 'HDL', 'Zennio', 'Ekinex'] as const;
   readonly sceneKeys = sceneKeys;
   readonly projectTypes = projectTypes;

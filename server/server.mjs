@@ -3,17 +3,23 @@ import { appendFile, mkdir, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { randomUUID } from 'node:crypto';
 import { dirname, extname, resolve, sep } from 'node:path';
+import { pipeline } from 'node:stream';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createGzip } from 'node:zlib';
+import { sitePages } from '../src/app/site-pages.ts';
 import { validateConsultation } from './consultations.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const browser = resolve(root, 'dist', 'martech-angular', 'browser');
 const defaultRequestFile = resolve(root, 'data', 'consultations.jsonl');
 const maxBody = 16_384;
+const pagePaths = new Set(sitePages.map(page => page.path));
+const compressible = new Set(['.html', '.css', '.js', '.txt', '.xml']);
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png',
-  '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2',
+  '.ico': 'image/x-icon', '.jpg': 'image/jpeg', '.txt': 'text/plain; charset=utf-8',
+  '.woff2': 'font/woff2', '.xml': 'application/xml; charset=utf-8',
 };
 
 function json(response, status, value) {
@@ -61,41 +67,65 @@ async function recordConsultation(request, response, requestFile) {
   return json(response, 201, { ok: true, id });
 }
 
-async function serveStatic(request, response, path) {
+async function serveStatic(request, response, path, search) {
   if (!['GET', 'HEAD'].includes(request.method)) return json(response, 405, { ok: false });
-  const page = /^\/(?:knx\/?|zigbee\/?)?$/.test(path);
-  const target = resolve(browser, '.' + (page ? '/index.html' : path));
+  const canonical = path.replace(/(?:\/index\.html|\.html|\/)+$/, '') || '/';
+  if (path !== canonical && pagePaths.has(canonical)) {
+    response.writeHead(308, { Location: canonical + search });
+    return response.end();
+  }
+  const asset = path === '/' ? '/index.html' : pagePaths.has(path) ? `${path}.html` : path;
+  const target = resolve(browser, '.' + asset);
   if (!target.startsWith(browser + sep)) return json(response, 404, { ok: false });
 
   const file = await stat(target, { throwIfNoEntry: false }).catch(() => undefined);
-  if (!file?.isFile()) return json(response, 404, { ok: false });
+  if (file?.isFile()) return sendFile(request, response, target, file);
 
+  const notFound = resolve(browser, '404.html');
+  const fallback = await stat(notFound, { throwIfNoEntry: false });
+  if (fallback?.isFile()) return sendFile(request, response, notFound, fallback, 404);
+  return json(response, 404, { ok: false });
+}
+
+function sendFile(request, response, target, file, status = 200) {
+  const extension = extname(target);
+  const canCompress = compressible.has(extension) && file.size >= 1024;
+  const gzip = canCompress && acceptsGzip(request.headers['accept-encoding']);
   const cache = /[.-][A-Z0-9]{8}\.(js|css)$/.test(target) ? 'public, max-age=31536000, immutable' : 'no-cache';
-  response.writeHead(200, {
-    'Content-Type': types[extname(target)] || 'application/octet-stream',
-    'Content-Length': file.size,
+  response.writeHead(status, {
+    'Content-Type': types[extension] || 'application/octet-stream',
+    ...(gzip ? { 'Content-Encoding': 'gzip' } : { 'Content-Length': file.size }),
+    ...(canCompress ? { Vary: 'Accept-Encoding' } : {}),
     'Cache-Control': cache,
     'X-Content-Type-Options': 'nosniff',
+    ...(target === resolve(browser, '404.html') ? { 'X-Robots-Tag': 'noindex' } : {}),
   });
   if (request.method === 'HEAD') return response.end();
-  const stream = createReadStream(target);
-  stream.on('error', () => response.destroy());
-  response.on('close', () => stream.destroy());
-  stream.pipe(response);
+  const streams = [createReadStream(target)];
+  if (gzip) streams.push(createGzip());
+  pipeline([...streams, response], () => {});
+}
+
+function acceptsGzip(header = '') {
+  const options = header.toLowerCase().split(',').map(value => value.trim().split(/\s*;\s*/));
+  const option = options.find(([type]) => type === 'gzip') ?? options.find(([type]) => type === '*');
+  return option !== undefined && Number(option[1]?.replace(/^q\s*=\s*/, '') ?? 1) > 0;
 }
 
 export function createMartechServer({ requestFile = defaultRequestFile, apiOnly = false } = {}) {
   return createServer(async (request, response) => {
     try {
-      let path;
+      let path, search;
       try {
-        path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+        const url = new URL(request.url, 'http://localhost');
+        path = decodeURIComponent(url.pathname);
+        search = url.search;
       } catch {
         return json(response, 400, { ok: false });
       }
       if (path === '/api/consultations') return await recordConsultation(request, response, requestFile);
       if (apiOnly) return json(response, 404, { ok: false });
-      await serveStatic(request, response, path);
+      await serveStatic(request, response, path, search);
     } catch (error) {
       console.error('MAR.tech request failed:', error.code || error.name);
       if (!response.headersSent) json(response, 503, { ok: false });

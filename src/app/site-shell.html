@@ -1,21 +1,21 @@
 @let copy = language.text();
-<a class="skip-link" href="#main">{{ copy.skipLink }}</a>
+<a class="skip-link" [routerLink]="language.path()" fragment="main" queryParamsHandling="preserve">{{ copy.skipLink }}</a>
 <header class="site-header" #siteHeader>
   <div class="container header-inner">
-    <a class="logo" routerLink="/" fragment="intro" [attr.aria-label]="copy.homeLink">
+    <a class="logo" [routerLink]="language.path('home')" fragment="intro" [attr.aria-label]="copy.homeLink">
       <img src="media/brand-dark.png" width="169" height="36" alt="MAR.tech">
     </a>
     <nav class="desktop-nav" [attr.aria-label]="copy.mainNav">
       @for (link of navigation; track link.id) {
-        <a [routerLink]="link.path" [fragment]="link.fragment" routerLinkActive="active"
+        <a [routerLink]="language.path(link.page)" [fragment]="link.fragment" routerLinkActive="active"
           [routerLinkActiveOptions]="{ paths: 'exact', fragment: 'exact', queryParams: 'ignored', matrixParams: 'ignored' }"
           [ariaCurrentWhenActive]="link.fragment ? 'location' : 'page'"><bdi>{{ copy.nav[link.id] }}</bdi></a>
       }
     </nav>
     <div class="header-actions">
-      <a class="header-cta" routerLink="/" fragment="consultation">{{ copy.requestConsultation }}</a>
-      <button class="language-button" type="button" [attr.lang]="language.rtl() ? 'en' : 'ar'" dir="auto"
-        (click)="language.setLanguage(language.rtl() ? 'en' : 'ar')">{{ language.rtl() ? 'English' : 'العربية' }}</button>
+      <a class="header-cta" [routerLink]="language.path('home')" fragment="consultation">{{ copy.requestConsultation }}</a>
+      <a class="language-button" [href]="language.alternateHref()" [attr.lang]="language.alternateCode()"
+        [attr.hreflang]="language.alternateCode()" dir="auto" (click)="language.switchLanguage($event)">{{ language.rtl() ? 'English' : 'العربية' }}</a>
       <button class="menu-button" type="button" [attr.aria-label]="copy.openMenu" aria-controls="site-menu"
         [attr.aria-expanded]="menuOpen()" (click)="openMenu($event)"><mt-icon name="menu"/></button>
     </div>
@@ -30,10 +30,10 @@
     </div>
     <nav [attr.aria-label]="copy.mainNav">
       @for (link of navigation; track link.id) {
-        <a [routerLink]="link.path" [fragment]="link.fragment" (click)="closeMenu()"><bdi>{{ copy.nav[link.id] }}</bdi></a>
+        <a [routerLink]="language.path(link.page)" [fragment]="link.fragment" (click)="closeMenu()"><bdi>{{ copy.nav[link.id] }}</bdi></a>
       }
     </nav>
-    <a class="button button-primary" routerLink="/" fragment="consultation" (click)="closeMenu()">{{ copy.requestConsultation }}</a>
+    <a class="button button-primary" [routerLink]="language.path('home')" fragment="consultation" (click)="closeMenu()">{{ copy.requestConsultation }}</a>
   </div>
 </dialog>
 
@@ -41,13 +41,13 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <a class="logo" routerLink="/" fragment="intro" [attr.aria-label]="copy.homeLink">
+    <a class="logo" [routerLink]="language.path('home')" fragment="intro" [attr.aria-label]="copy.homeLink">
       <img src="media/brand-dark.png" width="148" height="32" loading="lazy" alt="MAR.tech">
     </a>
     <nav class="footer-nav" [attr.aria-label]="copy.footerNav">
-      <a routerLink="/" fragment="solutions">{{ copy.nav.solutions }}</a>
-      <a routerLink="/" fragment="engineering">{{ copy.nav.engineering }}</a>
-      <a routerLink="/" fragment="about">{{ copy.nav.about }}</a>
+      <a [routerLink]="language.path('home')" fragment="solutions">{{ copy.nav.solutions }}</a>
+      <a [routerLink]="language.path('home')" fragment="engineering">{{ copy.nav.engineering }}</a>
+      <a [routerLink]="language.path('home')" fragment="about">{{ copy.nav.about }}</a>
     </nav>
     <small dir="ltr">© MAR.tech</small>
   </div>

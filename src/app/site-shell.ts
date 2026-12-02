@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component, ElementRef, effect, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { ViewportScroller } from '@angular/common';
-import { Meta, Title } from '@angular/platform-browser';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { navigation } from './site-content';
 import { SiteIcon } from './site-icon';
 import { SiteLanguage } from './site-language';
+import { SiteSeo } from './site-seo';
 
 @Component({
   selector: 'app-root',
@@ -22,17 +22,7 @@ export class SiteShell {
 
   constructor() {
     inject(ViewportScroller).setOffset(() => [0, this.header()?.nativeElement.offsetHeight ?? 0]);
-    const router = inject(Router);
-    const title = inject(Title);
-    const meta = inject(Meta);
-    effect(() => {
-      const copy = this.language.text();
-      const route = router.lastSuccessfulNavigation() ? router.routerState.snapshot.root.firstChild : null;
-      const protocol: unknown = route?.data['protocol'];
-      const page = protocol === 'knx' || protocol === 'zigbee' ? copy.protocols[protocol] : undefined;
-      title.setTitle(page ? `${page.heading} | MAR.tech` : copy.title);
-      meta.updateTag({ name: 'description', content: page?.detail ?? copy.description });
-    });
+    inject(SiteSeo);
   }
 
   openMenu(event: MouseEvent): void {

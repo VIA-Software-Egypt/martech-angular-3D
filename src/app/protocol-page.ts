@@ -3,6 +3,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { observeScrollReveals } from './scroll-reveal';
 import { SiteIcon } from './site-icon';
 import { SiteLanguage } from './site-language';
+import { SitePage } from './site-pages';
 
 const productBrands = {
   knx: [
@@ -41,8 +42,9 @@ const productBrands = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProtocolPage {
-  readonly protocolId = inject(ActivatedRoute).snapshot.data['protocol'] as keyof typeof productBrands;
-  readonly text = inject(SiteLanguage).text;
+  readonly protocolId = (inject(ActivatedRoute).snapshot.data['sitePage'] as SitePage).id as keyof typeof productBrands;
+  readonly language = inject(SiteLanguage);
+  readonly text = this.language.text;
   readonly protocol = computed(() => this.text().protocols[this.protocolId]);
   readonly brands = productBrands[this.protocolId];
   readonly knxPartners = [...productBrands.knx.map(brand => brand.name), 'Zennio', 'Ekinex'];

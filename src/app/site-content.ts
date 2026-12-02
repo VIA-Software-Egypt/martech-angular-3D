@@ -1,11 +1,11 @@
 export const navigation = [
-  { id: 'scenes', path: '/', fragment: 'scenes' },
-  { id: 'engineering', path: '/', fragment: 'engineering' },
-  { id: 'solutions', path: '/', fragment: 'solutions' },
-  { id: 'knx', path: '/knx', fragment: undefined },
-  { id: 'zigbee', path: '/zigbee', fragment: undefined },
-  { id: 'process', path: '/', fragment: 'process' },
-  { id: 'about', path: '/', fragment: 'about' },
+  { id: 'scenes', page: 'home', fragment: 'scenes' },
+  { id: 'engineering', page: 'home', fragment: 'engineering' },
+  { id: 'solutions', page: 'home', fragment: 'solutions' },
+  { id: 'knx', page: 'knx', fragment: undefined },
+  { id: 'zigbee', page: 'zigbee', fragment: undefined },
+  { id: 'process', page: 'home', fragment: 'process' },
+  { id: 'about', page: 'home', fragment: 'about' },
 ] as const;
 
 export const sceneKeys = ['day', 'night', 'away'] as const;

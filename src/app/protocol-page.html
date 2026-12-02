@@ -2,7 +2,7 @@
 @let content = protocol();
 <main class="protocol section" id="main" tabindex="-1" aria-labelledby="protocol-name">
   <div class="container">
-    <a class="back-link" routerLink="/">{{ copy.protocolPage.home }}</a>
+    <a class="back-link" [routerLink]="language.path('home')">{{ copy.protocolPage.home }}</a>
     <header class="protocol-heading motion-intro">
       <p class="eyebrow">{{ copy.protocolPage.eyebrow }}</p>
       <h1 id="protocol-name">{{ content.heading }}</h1>
@@ -57,6 +57,6 @@
         }
       </div>
     </section>
-    <a class="button button-primary protocol-cta" routerLink="/" fragment="consultation">{{ copy.protocolPage.action }}</a>
+    <a class="button button-primary protocol-cta" [routerLink]="language.path('home')" fragment="consultation">{{ copy.protocolPage.action }}</a>
   </div>
 </main>
