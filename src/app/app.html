@@ -253,14 +253,14 @@
             <label for="name">{{ formCopy.name }}</label>
             <input id="name" formControlName="name" autocomplete="name" dir="auto" maxlength="100" required
               [placeholder]="formCopy.namePlaceholder" [attr.aria-invalid]="!!fieldError('name')"
-              [attr.aria-describedby]="fieldError('name') ? 'name-error' : null" (input)="clearServerError('name')">
+              [attr.aria-describedby]="fieldError('name') ? 'name-error' : null">
             @if (fieldError('name'); as error) { <small id="name-error">{{error}}</small> }
           </div>
           <div class="field">
             <label for="phone">{{ formCopy.phone }}</label>
             <input id="phone" type="tel" formControlName="phone" autocomplete="tel" maxlength="28" required
               inputmode="tel" [placeholder]="formCopy.phonePlaceholder" dir="ltr" [attr.aria-invalid]="!!fieldError('phone')"
-              [attr.aria-describedby]="fieldError('phone') ? 'phone-error' : null" (input)="clearServerError('phone')">
+              [attr.aria-describedby]="fieldError('phone') ? 'phone-error' : null">
             @if (fieldError('phone'); as error) { <small id="phone-error">{{error}}</small> }
           </div>
           <div class="field-pair">
@@ -268,7 +268,7 @@
               <label for="projectType">{{ formCopy.projectType }}</label>
               <div class="select-wrap">
                 <select id="projectType" formControlName="projectType" required [attr.aria-invalid]="!!fieldError('projectType')"
-                  [attr.aria-describedby]="fieldError('projectType') ? 'type-error' : null" (change)="clearServerError('projectType')">
+                  [attr.aria-describedby]="fieldError('projectType') ? 'type-error' : null">
                   <option value="">{{ formCopy.chooseType }}</option>
                   @for (option of projectTypes; track option) { <option [value]="option">{{ formCopy.types[option] }}</option> }
                 </select>
@@ -280,7 +280,7 @@
               <label for="projectStage">{{ formCopy.projectStage }}</label>
               <div class="select-wrap">
                 <select id="projectStage" formControlName="projectStage" required [attr.aria-invalid]="!!fieldError('projectStage')"
-                  [attr.aria-describedby]="fieldError('projectStage') ? 'stage-error' : null" (change)="clearServerError('projectStage')">
+                  [attr.aria-describedby]="fieldError('projectStage') ? 'stage-error' : null">
                   <option value="">{{ formCopy.chooseStage }}</option>
                   @for (option of projectStages; track option) { <option [value]="option">{{ formCopy.stages[option] }}</option> }
                 </select>
@@ -293,14 +293,14 @@
             <label for="location">{{ formCopy.location }}</label>
             <input id="location" formControlName="location" autocomplete="address-level2" dir="auto" maxlength="120" required
               [placeholder]="formCopy.locationPlaceholder" [attr.aria-invalid]="!!fieldError('location')"
-              [attr.aria-describedby]="fieldError('location') ? 'location-error' : null" (input)="clearServerError('location')">
+              [attr.aria-describedby]="fieldError('location') ? 'location-error' : null">
             @if (fieldError('location'); as error) { <small id="location-error">{{error}}</small> }
           </div>
           <div class="field">
             <label for="inquiry">{{ formCopy.inquiry }} <span class="field-note">{{ formCopy.optional }}</span></label>
             <textarea id="inquiry" formControlName="inquiry" rows="4" dir="auto" maxlength="1500"
               [placeholder]="formCopy.inquiryPlaceholder" [attr.aria-invalid]="!!fieldError('inquiry')"
-              [attr.aria-describedby]="fieldError('inquiry') ? 'inquiry-error' : null" (input)="clearServerError('inquiry')"></textarea>
+              [attr.aria-describedby]="fieldError('inquiry') ? 'inquiry-error' : null"></textarea>
             @if (fieldError('inquiry'); as error) { <small id="inquiry-error">{{error}}</small> }
           </div>
           @if (requestError(); as error) { <p class="request-error" role="alert">{{ formCopy[error] }}</p> }

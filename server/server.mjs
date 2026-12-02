@@ -1,17 +1,14 @@
 import { createReadStream } from 'node:fs';
-import { appendFile, mkdir, stat } from 'node:fs/promises';
+import { stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { dirname, extname, resolve, sep } from 'node:path';
+import { extname, resolve, sep } from 'node:path';
 import { pipeline } from 'node:stream';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createGzip } from 'node:zlib';
 import { sitePages } from '../src/app/site-pages.ts';
-import { createConsultationHandler, json } from './consultation-handler.mjs';
-import { sendConsultationEmail } from './emailjs.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const browser = resolve(root, 'dist', 'martech-angular', 'browser');
-const defaultRequestFile = resolve(root, 'data', 'consultations.jsonl');
 const pagePaths = new Set(sitePages.map(page => page.path));
 const compressible = new Set(['.html', '.css', '.js', '.txt', '.xml']);
 const types = {
@@ -20,6 +17,15 @@ const types = {
   '.ico': 'image/x-icon', '.jpg': 'image/jpeg', '.txt': 'text/plain; charset=utf-8',
   '.woff2': 'font/woff2', '.xml': 'application/xml; charset=utf-8',
 };
+
+function json(response, status, value) {
+  response.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+  });
+  response.end(JSON.stringify(value));
+}
 
 async function serveStatic(request, response, path, search) {
   if (!['GET', 'HEAD'].includes(request.method)) return json(response, 405, { ok: false });
@@ -66,12 +72,7 @@ function acceptsGzip(header = '') {
   return option !== undefined && Number(option[1]?.replace(/^q\s*=\s*/, '') ?? 1) > 0;
 }
 
-export function createMartechServer({ requestFile = defaultRequestFile, apiOnly = false, deliver } = {}) {
-  const consultation = createConsultationHandler(deliver ?? (async entry => {
-    await mkdir(dirname(requestFile), { recursive: true, mode: 0o700 });
-    await appendFile(requestFile, JSON.stringify(entry) + '\n', { encoding: 'utf8', mode: 0o600, flush: true });
-  }));
-
+export function createMartechServer() {
   return createServer(async (request, response) => {
     try {
       let path, search;
@@ -82,8 +83,6 @@ export function createMartechServer({ requestFile = defaultRequestFile, apiOnly 
       } catch {
         return json(response, 400, { ok: false });
       }
-      if (path === '/api/consultations') return await consultation(request, response);
-      if (apiOnly) return json(response, 404, { ok: false });
       await serveStatic(request, response, path, search);
     } catch (error) {
       console.error('MAR.tech request failed:', error.code || error.name);
@@ -94,11 +93,10 @@ export function createMartechServer({ requestFile = defaultRequestFile, apiOnly 
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const apiOnly = process.argv.includes('--api-only');
   const port = Number(process.env.PORT || 4300);
   const host = process.env.MARTECH_HOST || '127.0.0.1';
-  const server = createMartechServer({ apiOnly, deliver: sendConsultationEmail });
+  const server = createMartechServer();
   server.listen(port, host, () => {
-    console.log(`MAR.tech ${apiOnly ? 'API' : 'preview'}: http://${host}:${port}`);
+    console.log(`MAR.tech preview: http://${host}:${port}`);
   });
 }

@@ -8,8 +8,7 @@
     "build": "node tools/build-site.mjs",
     "test:seo": "node --test tools/check-seo.mjs",
     "watch": "ng build --watch --configuration development",
-    "preview": "node server/server.mjs",
-    "api": "node server/server.mjs --api-only"
+    "preview": "node server/server.mjs"
   },
   "prettier": {
     "printWidth": 100,

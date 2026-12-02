@@ -8,7 +8,7 @@ import {
 } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { observeScrollReveals } from './scroll-reveal';
-import { projectStages, projectTypes, sceneKeys } from './site-content';
+import { projectStages, projectTypes, sceneKeys, translations } from './site-content';
 import { SiteIcon } from './site-icon';
 import { SiteLanguage } from './site-language';
 
@@ -54,12 +54,11 @@ export class App {
   readonly sending = signal(false);
   readonly sent = signal(false);
   readonly requestError = signal<'sendError' | 'connectionError' | null>(null);
-  private readonly serverFieldErrors = signal<string[]>([]);
   readonly form = this.formBuilder.group({
     name: ['', [trimmedRequired, Validators.maxLength(100)]],
     phone: ['', [phoneValidator, Validators.maxLength(28)]],
-    projectType: ['', Validators.required],
-    projectStage: ['', Validators.required],
+    projectType: this.formBuilder.control<(typeof projectTypes)[number] | ''>('', Validators.required),
+    projectStage: this.formBuilder.control<(typeof projectStages)[number] | ''>('', Validators.required),
     location: ['', [trimmedRequired, Validators.maxLength(120)]],
     inquiry: ['', Validators.maxLength(1500)],
   });
@@ -122,14 +121,9 @@ export class App {
     this.document.getElementById('tab-' + sceneKeys[next])?.focus({ preventScroll: true });
   }
 
-  clearServerError(field: keyof typeof this.form.controls): void {
-    if (!this.serverFieldErrors().includes(field)) return;
-    this.serverFieldErrors.update(fields => fields.filter(key => key !== field));
-  }
-
   fieldError(field: keyof typeof this.form.controls): string {
     const control = this.form.controls[field];
-    const invalid = this.serverFieldErrors().includes(field) || (control.invalid && (this.submitted() || control.touched));
+    const invalid = control.invalid && (this.submitted() || control.touched);
     return invalid ? this.text().consultation.errors[field] : '';
   }
 
@@ -137,7 +131,6 @@ export class App {
     if (this.sending() || this.sent()) return;
     this.submitted.set(true);
     this.requestError.set(null);
-    this.serverFieldErrors.set([]);
     if (this.form.invalid) {
       this.document.getElementById(Object.keys(this.form.controls).find(key => this.form.get(key)?.invalid) ?? '')?.focus();
       return;
@@ -145,26 +138,36 @@ export class App {
 
     this.sending.set(true);
     try {
-      const response = await fetch('/api/consultations', {
+      const { name, phone, projectType, projectStage, location, inquiry } = this.form.getRawValue();
+      const { types, stages } = translations.ar.consultation;
+      const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(this.form.getRawValue()),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          service_id: 'service_o485kk8',
+          template_id: 'template_hls31d3',
+          user_id: '1SW4GF-OnKyu2ZMyp',
+          template_params: {
+            name: name.trim(),
+            phone: phone.trim(),
+            projectType: projectType && types[projectType],
+            projectStage: projectStage && stages[projectStage],
+            location: location.trim(),
+            inquiry: inquiry.trim(),
+          },
+        }),
         signal: AbortSignal.timeout(12_000),
       });
-      const result = await response.json();
-      if (response.status === 422 && result.errors) {
-        const fields = Object.keys(result.errors);
-        this.serverFieldErrors.set(fields);
-        this.document.getElementById(fields[0])?.focus();
-      } else if (response.ok && result.ok === true) {
-        this.sent.set(true);
-        this.form.reset();
-        this.document.defaultView?.requestAnimationFrame(() => {
-          this.consultation().nativeElement.focus({ preventScroll: true });
-        });
-      } else {
+      if (!response.ok) {
+        console.warn('EmailJS request failed', response.status);
         this.requestError.set('sendError');
+        return;
       }
+      this.sent.set(true);
+      this.form.reset();
+      this.document.defaultView?.requestAnimationFrame(() => {
+        this.consultation().nativeElement.focus({ preventScroll: true });
+      });
     } catch {
       this.requestError.set('connectionError');
     } finally {

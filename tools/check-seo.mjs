@@ -140,7 +140,7 @@ test('Static text responses are compressed for supported clients', async () => {
   assert.equal(await compressed.text(), await identity.text());
 });
 
-test('Duplicate URLs redirect, unknown URLs return 404, and the consultation API keeps its behavior', async () => {
+test('Duplicate URLs redirect and unknown URLs return 404', async () => {
   for (const { path } of sitePages) {
     for (const alias of path === '/' ? ['/index.html'] : [`${path}/`, `${path}.html`, `${path}/index.html`]) {
       const response = await fetch(`${origin}${alias}?ref=search`, { redirect: 'manual' });
@@ -152,9 +152,4 @@ test('Duplicate URLs redirect, unknown URLs return 404, and the consultation API
   assert.equal(unknown.status, 404);
   assert.equal(unknown.headers.get('x-robots-tag'), 'noindex');
   assert.match(await unknown.text(), /Page not found/);
-  const api = await fetch(`${origin}/api/consultations`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
-  });
-  assert.equal(api.status, 422);
-  assert.equal((await api.json()).ok, false);
 });

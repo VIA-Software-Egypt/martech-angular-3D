@@ -11,9 +11,9 @@ npm run test:seo
 npm run preview
 ```
 
-The preview serves the production build and consultation API at `http://127.0.0.1:4300`. Angular builds into `dist/martech-angular/browser`.
+The preview serves the production build at `http://127.0.0.1:4300`. Angular builds into `dist/martech-angular/browser`.
 
-For live reload, run `npm run api` in one terminal and `npm start` in another. Angular CLI proxies the consultation endpoint to port 4300 during development.
+For local development with live reload, run `npm start` and open `http://localhost:4200`.
 
 ## Search and deployment
 
@@ -25,11 +25,9 @@ The site identifies MAR.tech as the provider of smart home services in Egypt. A 
 
 ## Consultations
 
-`POST /api/consultations` validates the form and sends it through EmailJS. The connection settings are in `server/emailjs.mjs`. Vercel serves the function from `api/consultations.js` on the same origin as the site.
+The Angular form sends requests directly to EmailJS using the public key, service ID, and template ID configured in `src/app/app.ts`. Set the recipient in the EmailJS template. The template receives `name`, `phone`, `projectType`, `projectStage`, `location`, and `inquiry`.
 
-Set the recipient in the EmailJS template and enable API requests for non-browser applications and private-key authorization under **Account → Security**. The template receives `name`, `phone`, `projectType`, `projectStage`, `location`, and `inquiry`.
-
-`npm run api` and `npm run preview` use the same EmailJS sender locally.
+If the EmailJS domain allowlist is enabled, add the origins you use, such as `http://localhost:4200` for development and `https://martecheg.com` for production.
 
 ## Artwork
 

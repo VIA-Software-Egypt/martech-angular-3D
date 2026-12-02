@@ -632,15 +632,54 @@ h1 em, h2 em { color: var(--bronze); font-style: normal; }
 .field textarea { resize: vertical; }
 .field :is(input, textarea)::placeholder { color: var(--muted); }
 .select-wrap { position: relative; }
-.select-wrap select { appearance: none; padding-inline-end: 34px; }
+.select-wrap select {
+  appearance: none;
+  padding-inline-end: 48px;
+  cursor: pointer;
+  text-align: start;
+  font-weight: 600;
+}
+.select-wrap select:invalid { color: var(--muted); font-weight: 400; }
+.select-wrap select:not([aria-invalid='true']):is(:hover, :focus-visible, :open) {
+  border-color: var(--bronze);
+}
 .select-wrap mt-icon {
   position: absolute;
-  inset-inline-end: 10px;
-  inset-block-start: 15px;
-  width: 18px;
-  height: 18px;
+  inset-inline-end: 8px;
+  inset-block: 0;
+  margin-block: auto;
+  inline-size: 30px;
+  block-size: 30px;
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--sand);
   color: var(--bronze);
   pointer-events: none;
+}
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  .select-wrap select, .select-wrap select::picker(select) { appearance: base-select; }
+  .select-wrap select::picker-icon { display: none; }
+  .select-wrap select:open + mt-icon { rotate: 180deg; }
+
+  .select-wrap select::picker(select) {
+    margin-block: 5px;
+    padding: 5px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--ivory);
+    color: var(--ink);
+    box-shadow: 0 10px 26px #17263b22;
+  }
+  .select-wrap option {
+    min-block-size: 42px;
+    gap: 10px;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-weight: 500;
+  }
+  .select-wrap option:checked { background: var(--sand); color: var(--bronze); font-weight: 700; }
+  .select-wrap option:is(:hover, :focus-visible) { background: var(--beige); }
+  .select-wrap option::checkmark { order: 1; margin-inline-start: auto; color: var(--bronze); }
 }
 :root[dir='rtl'] .field :is(input, textarea)::placeholder { text-align: right; }
 .field :is(input, select, textarea)[aria-invalid='true'] { border-color: var(--error); background-color: #fff1f1; }
