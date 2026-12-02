@@ -413,15 +413,15 @@ h1 em, h2 em { color: var(--bronze); font-style: normal; }
   }
 }
 @keyframes engineering-assembly {
-  0%, 21%, 100% { transform: translateY(-24%); opacity: 0; }
-  34% { transform: translateY(-18%); opacity: 1; }
-  53%, 73% { transform: translateY(0); opacity: 1; }
+  0%, 14%, 100% { transform: translateY(-24%); opacity: 0; }
+  27% { transform: translateY(-18%); opacity: 1; }
+  46%, 73% { transform: translateY(0); opacity: 1; }
   88% { transform: translateY(-18%); opacity: 1; }
   97% { transform: translateY(-24%); opacity: 0; }
 }
 @keyframes engineering-plan-settle {
-  0%, 21%, 100% { transform: translateY(-21%); }
-  53%, 73% { transform: translateY(0); }
+  0%, 14%, 100% { transform: translateY(-21%); }
+  46%, 73% { transform: translateY(0); }
   97% { transform: translateY(-21%); }
 }
 .layer-list { list-style: none; padding: 0; margin: 0 0 18px; }
