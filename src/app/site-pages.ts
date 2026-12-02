@@ -19,7 +19,7 @@ export const sitePages: readonly SitePage[] = languages.flatMap(language =>
   pageIds.map(id => ({ id, language, path: pagePath(id, language) })),
 );
 
-export const defaultSiteOrigin = 'https://martech-demo-3d.vercel.app';
+export const defaultSiteOrigin = 'https://martecheg.com';
 
 declare const MARTECH_SITE_ORIGIN: string;
 export const siteOrigin = typeof MARTECH_SITE_ORIGIN === 'string'

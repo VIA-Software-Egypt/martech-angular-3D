@@ -17,7 +17,7 @@ For live reload, run `npm run api` in one terminal and `npm start` in another. A
 
 ## Search and deployment
 
-`npm run build` prerenders all six pages, writes `robots.txt` and `sitemap.xml`, and prepares the static files for clean URLs on Vercel. It uses `https://martech-demo-3d.vercel.app` as the default public origin. If the company launches on a different primary domain, set `MARTECH_SITE_URL` to its HTTPS origin in the build environment. The same value drives canonical URLs, language alternates, social previews, structured data, and the sitemap. Redirect any previous public host to the primary domain when it changes.
+`npm run build` prerenders all six pages, writes `robots.txt` and `sitemap.xml`, and prepares the static files for clean URLs on Vercel. The production origin defaults to `https://martecheg.com` for canonical URLs, language alternates, social previews, structured data, and the sitemap. If Vercel already defines `MARTECH_SITE_URL` for Production, set it to `https://martecheg.com` or remove the override to use the default. Once HTTPS is active on the primary domain, redirect the previous public host to it.
 
 `npm run test:seo` checks the built HTML, localized links, indexing files, preview assets, and HTTP status codes. Run it with the same `MARTECH_SITE_URL` as the build. After publishing, verify the public domain in Google Search Console, submit `/sitemap.xml`, and inspect the English and Arabic home pages plus the protocol pages. Review impressions and clicks for branded and service queries over time.
 
